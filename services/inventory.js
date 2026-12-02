@@ -86,18 +86,13 @@ const formatInventoryData = ({
     });
 
     musicKits.forEach(musicKit => {
-        if (!musicKit.id.includes("_st")) {
-            if (!items["music_kits"]) items["music_kits"] = {};
-            if (!items["music_kits"][musicKit.id.replace("music_kit-", "")])
-                items["music_kits"][musicKit.id.replace("music_kit-", "")] = {};
-
-            items["music_kits"][musicKit.id.replace("music_kit-", "")] = {
-                name: musicKit.name,
-                rarity: musicKit.rarity,
-                marketable: !!musicKit.market_hash_name,
-                image: musicKit.image,
-            };
-        }
+        if (!items["music_kits"]) items["music_kits"] = {};
+        items["music_kits"][musicKit.id.replace("music_kit-", "")] = {
+            name: musicKit.name,
+            rarity: musicKit.rarity,
+            marketable: !!musicKit.market_hash_name,
+            image: musicKit.image,
+        };
     });
 
     keychains.forEach(keychain => {
