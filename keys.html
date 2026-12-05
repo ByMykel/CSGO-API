@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Keys · CSGO API</title>
+        <meta name="description" content="Case keys and which cases they open." />
+        <link rel="icon" href="favicon.ico" sizes="48x48" />
+        <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+        <link rel="alternate" type="text/markdown" href="keys.json.md" title="Markdown version" />
+        <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://bymykel.github.io/CSGO-API/" />
+        <meta property="og:title" content="Keys · CSGO API" />
+        <meta property="og:description" content="Case keys and which cases they open." />
+        <meta property="og:image" content="https://bymykel.github.io/CSGO-API/image-meta.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Keys · CSGO API" />
+        <meta name="twitter:description" content="Case keys and which cases they open." />
+        <meta name="twitter:image" content="https://bymykel.github.io/CSGO-API/image-meta.png" />
+
+        <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+
+        <style>
+            :root {
+                --bg: #ffffff;
+                --bg-soft: #f7f7f8;
+                --bg-hover: #f0f0f1;
+                --border: #e6e6e8;
+                --text: #18181b;
+                --text-2: #3f3f46;
+                --muted: #71717a;
+                --faint: #a1a1aa;
+                --accent: #2f54eb;
+                --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+                --t-key: #6f42c1;
+                --t-str: #0a3069;
+                --t-num: #0550ae;
+                --t-bool: #cf222e;
+                --t-null: #8c959f;
+                --t-comment: #8c959f;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --bg: #0e0e10;
+                    --bg-soft: #17171a;
+                    --bg-hover: #1f1f23;
+                    --border: #27272a;
+                    --text: #f4f4f5;
+                    --text-2: #d4d4d8;
+                    --muted: #a1a1aa;
+                    --faint: #71717a;
+                    --accent: #7c9cff;
+
+                    --t-key: #d2a8ff;
+                    --t-str: #a5d6ff;
+                    --t-num: #79c0ff;
+                    --t-bool: #ff7b72;
+                    --t-null: #8b949e;
+                    --t-comment: #6e7681;
+                }
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html {
+                font-family: "Inter", system-ui, sans-serif;
+                font-feature-settings: "cv11", "ss01";
+                -webkit-font-smoothing: antialiased;
+                scroll-padding-top: 1.5rem;
+            }
+
+            @media (prefers-reduced-motion: no-preference) {
+                html {
+                    scroll-behavior: smooth;
+                }
+            }
+
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--text-2);
+                font-size: 15px;
+                line-height: 1.6;
+            }
+
+            a {
+                color: inherit;
+            }
+
+            :focus-visible {
+                outline: 2px solid var(--accent);
+                outline-offset: 2px;
+                border-radius: 4px;
+            }
+
+            .skip {
+                position: absolute;
+                left: -999px;
+            }
+
+            .skip:focus {
+                left: 1rem;
+                top: 1rem;
+                z-index: 100;
+                background: var(--bg);
+                padding: 0.5rem 0.75rem;
+            }
+
+            /* ---------- layout ---------- */
+
+            .layout {
+                display: grid;
+                grid-template-columns: 15rem minmax(0, 48rem) 13rem;
+                gap: 4rem;
+                max-width: 92rem;
+                margin: 0 auto;
+                padding: 0 2rem;
+            }
+
+            .sidebar,
+            .toc {
+                position: sticky;
+                top: 0;
+                height: 100vh;
+                overflow-y: auto;
+                padding: 3.5rem 0 3rem;
+            }
+
+            main {
+                padding: 3.5rem 0 6rem;
+                min-width: 0;
+            }
+
+            @media (max-width: 1200px) {
+                .layout {
+                    grid-template-columns: 14rem minmax(0, 1fr);
+                    gap: 3rem;
+                }
+                .toc {
+                    display: none;
+                }
+            }
+
+            @media (max-width: 860px) {
+                .layout {
+                    display: block;
+                    padding: 0 1.25rem;
+                }
+                .sidebar {
+                    position: fixed;
+                    inset: 0 auto 0 0;
+                    width: 17rem;
+                    z-index: 40;
+                    background: var(--bg);
+                    border-right: 1px solid var(--border);
+                    padding: 1.25rem;
+                    transform: translateX(-100%);
+                    transition: transform 0.2s ease-out;
+                }
+                body.nav-open .sidebar {
+                    transform: none;
+                }
+                body.nav-open .scrim {
+                    display: block;
+                }
+                main {
+                    padding-top: 4.5rem;
+                }
+            }
+
+            .topbar {
+                display: none;
+            }
+
+            @media (max-width: 860px) {
+                .topbar {
+                    display: flex;
+                    align-items: center;
+                    position: fixed;
+                    inset: 0 0 auto 0;
+                    height: 3.25rem;
+                    padding: 0 1.25rem;
+                    background: color-mix(in srgb, var(--bg) 90%, transparent);
+                    backdrop-filter: blur(8px);
+                    border-bottom: 1px solid var(--border);
+                    z-index: 30;
+                }
+            }
+
+            .scrim {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgb(0 0 0 / 0.3);
+                z-index: 35;
+            }
+
+            /* ---------- sidebar ---------- */
+
+            .nav-group {
+                margin-bottom: 1.5rem;
+            }
+
+            .nav-title {
+                font-size: 13.5px;
+                color: var(--faint);
+                padding: 0 0.5rem;
+                margin: 0 0 0.25rem;
+                font-weight: 450;
+            }
+
+            .nav-group ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .nav-link {
+                display: flex;
+                justify-content: space-between;
+                gap: 0.5rem;
+                padding: 0.2rem 0.5rem;
+                border: 1px solid transparent;
+                border-radius: 6px;
+                color: var(--text-2);
+                text-decoration: none;
+                font-size: 14px;
+            }
+
+            .nav-link:hover {
+                background: var(--bg-hover);
+            }
+
+            .nav-link[aria-current="page"] {
+                background: var(--bg-soft);
+                border-color: var(--border);
+                color: var(--text);
+            }
+
+            .nav-count {
+                color: var(--faint);
+                font-size: 12px;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .nav-sep {
+                margin-block: 1rem;
+                margin-inline: 0.5rem;
+                border: none;
+                border-top: 1px solid var(--border);
+                width: 2rem;
+            }
+
+            .nav-extra {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .nav-icon {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.6rem;
+            }
+
+            /* ---------- toc ---------- */
+
+            .toc-title {
+                font-size: 13.5px;
+                color: var(--text);
+                margin: 0 0 0.5rem;
+            }
+
+            .toc ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .toc a {
+                display: block;
+                padding: 0.2rem 0;
+                font-size: 13.5px;
+                color: var(--muted);
+                text-decoration: none;
+            }
+
+            .toc a:hover,
+            .toc a.active {
+                color: var(--text);
+            }
+
+            /* ---------- content ---------- */
+
+            h1 {
+                font-size: 2.25rem;
+                line-height: 1.15;
+                letter-spacing: -0.025em;
+                font-weight: 700;
+                color: var(--text);
+                margin: 0;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+                color: var(--muted);
+                margin: 0.6rem 0 1.25rem;
+            }
+
+            h2 {
+                font-size: 1.35rem;
+                letter-spacing: -0.015em;
+                color: var(--text);
+                font-weight: 650;
+                margin: 3rem 0 0.75rem;
+            }
+
+            h3 {
+                font-size: 1.05rem;
+                color: var(--text);
+                font-weight: 600;
+                margin: 2rem 0 0.5rem;
+            }
+
+            main p,
+            main li {
+                color: var(--text-2);
+            }
+
+            main a {
+                color: var(--text);
+                text-decoration-color: var(--faint);
+                text-underline-offset: 3px;
+            }
+
+            main a:hover {
+                text-decoration-color: currentColor;
+            }
+
+            main ul {
+                padding-left: 1.25rem;
+            }
+
+            main li {
+                margin: 0.3rem 0;
+            }
+
+            code {
+                font-family: var(--mono);
+                font-size: 0.86em;
+                background: var(--bg-soft);
+                border: 1px solid var(--border);
+                border-radius: 4px;
+                padding: 0.05em 0.3em;
+            }
+
+            .md-link {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.45rem;
+                font-size: 14px;
+                text-decoration: none !important;
+                color: var(--text-2) !important;
+            }
+
+            .md-link:hover {
+                color: var(--text) !important;
+            }
+
+            .md-link svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .stats {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                margin: 2rem 0 0;
+                overflow: hidden;
+            }
+
+            .stat {
+                padding: 0.9rem 1rem;
+                border-left: 1px solid var(--border);
+            }
+
+            .stat:first-child {
+                border-left: 0;
+            }
+
+            .stat-num {
+                display: block;
+                color: var(--text);
+                font-size: 1.35rem;
+                font-weight: 650;
+                letter-spacing: -0.02em;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .stat-label {
+                font-size: 13px;
+                color: var(--muted);
+            }
+
+            @media (max-width: 560px) {
+                .stats {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .stat:nth-child(3) {
+                    border-left: 0;
+                }
+                .stat:nth-child(n + 3) {
+                    border-top: 1px solid var(--border);
+                }
+            }
+
+            .meta {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem 1.25rem;
+                font-size: 14px;
+                color: var(--muted);
+                margin-bottom: 0.5rem;
+            }
+
+            .meta .warn {
+                color: #c2410c;
+            }
+
+
+
+
+            /* ---------- code block ---------- */
+
+            .code-block {
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                margin: 1rem 0 1.5rem;
+                overflow: hidden;
+            }
+
+            .code-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                background: var(--bg-soft);
+                border-bottom: 1px solid var(--border);
+                min-height: 2.4rem;
+                padding-right: 0.4rem;
+            }
+
+            .code-label {
+                font-size: 13.5px;
+                color: var(--text-2);
+                padding: 0 0.85rem;
+            }
+
+            .code-tabs {
+                display: flex;
+                align-self: stretch;
+            }
+
+            .code-tabs button {
+                font: 13px var(--mono);
+                color: var(--text-2);
+                background: none;
+                border: 0;
+                border-right: 1px solid transparent;
+                border-left: 1px solid transparent;
+                padding: 0 0.85rem;
+                cursor: pointer;
+                margin-bottom: -1px;
+            }
+
+            .code-tabs button:first-child {
+                border-left: 0;
+            }
+
+            .code-tabs button[aria-selected="true"] {
+                background: var(--bg);
+                color: var(--text);
+                border-color: var(--border);
+            }
+
+            .copy {
+                display: grid;
+                place-items: center;
+                width: 1.9rem;
+                height: 1.9rem;
+                border: 0;
+                border-radius: 6px;
+                background: none;
+                color: var(--text-2);
+                cursor: pointer;
+            }
+
+            .copy:hover {
+                background: var(--bg-hover);
+            }
+
+            .copy svg {
+                width: 16px;
+                height: 16px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.75;
+            }
+
+            .copy[data-copied] .i-copy,
+            .copy:not([data-copied]) .i-check {
+                display: none;
+            }
+
+            pre {
+                margin: 0;
+                padding: 0.85rem 1rem;
+                overflow-x: auto;
+                font: 13px/1.6 var(--mono);
+                color: var(--text);
+            }
+
+            pre code {
+                font-size: inherit;
+                background: none;
+                border: 0;
+                padding: 0;
+            }
+
+            .scroll {
+                max-height: 32rem;
+                overflow: auto;
+            }
+
+            .t-key {
+                color: var(--t-key);
+            }
+            .t-str {
+                color: var(--t-str);
+            }
+            .t-num {
+                color: var(--t-num);
+            }
+            .t-bool {
+                color: var(--t-bool);
+            }
+            .t-null {
+                color: var(--t-null);
+            }
+            .t-comment {
+                color: var(--t-comment);
+                font-style: italic;
+            }
+
+            /* ---------- tables ---------- */
+
+            .table-wrap {
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                overflow-x: auto;
+                margin: 1rem 0 1.5rem;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 14px;
+            }
+
+            th {
+                text-align: left;
+                font-weight: 500;
+                color: var(--muted);
+                background: var(--bg-soft);
+                padding: 0.55rem 0.85rem;
+                border-bottom: 1px solid var(--border);
+            }
+
+            td {
+                padding: 0.6rem 0.85rem;
+                border-bottom: 1px solid var(--border);
+                vertical-align: top;
+            }
+
+            tr:last-child td {
+                border-bottom: 0;
+            }
+
+            td:first-child {
+                white-space: nowrap;
+            }
+
+            td code {
+                color: var(--text);
+            }
+
+            .type {
+                font: 12.5px var(--mono);
+                color: var(--t-num);
+            }
+
+            .shape {
+                font: 12px var(--mono);
+                color: var(--muted);
+                margin-top: 0.2rem;
+            }
+
+            .opt {
+                display: block;
+                font-size: 12px;
+                color: var(--faint);
+                margin-top: 0.15rem;
+            }
+
+            .pager {
+                display: flex;
+                justify-content: space-between;
+                gap: 1rem;
+                margin-top: 4rem;
+                padding-top: 1.5rem;
+                border-top: 1px solid var(--border);
+                font-size: 14px;
+            }
+
+            .pager a {
+                text-decoration: none;
+            }
+
+            .pager small {
+                display: block;
+                color: var(--muted);
+            }
+
+            .footer-note {
+                font-size: 13px;
+                color: var(--faint);
+                margin-top: 2rem;
+            }
+        </style>
+    </head>
+
+    <body>
+        <a class="skip" href="#content">Skip to content</a>
+
+        <header class="topbar">
+            <button type="button" class="copy" id="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+                <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            </button>
+        </header>
+        <div class="scrim" id="scrim"></div>
+
+        <div class="layout">
+            <aside class="sidebar" id="sidebar">
+
+                <nav aria-label="Documentation">
+                    <div class="nav-group"><p class="nav-title">Overview</p><ul><li><a class="nav-link" href="index.html"><span>Quick start</span></a></li></ul></div><div class="nav-group"><p class="nav-title">Endpoints</p><ul><li><a class="nav-link" href="skins.html"><span>Skins</span><span class="nav-count">2,246</span></a></li><li><a class="nav-link" href="skins-not-grouped.html"><span>Skins not grouped</span><span class="nav-count">22,607</span></a></li><li><a class="nav-link" href="stickers.html"><span>Stickers</span><span class="nav-count">11,907</span></a></li><li><a class="nav-link" href="sticker-slabs.html"><span>Sticker slabs</span><span class="nav-count">11,907</span></a></li><li><a class="nav-link" href="keychains.html"><span>Keychains</span><span class="nav-count">78</span></a></li><li><a class="nav-link" href="collections.html"><span>Collections</span><span class="nav-count">110</span></a></li><li><a class="nav-link" href="crates.html"><span>Crates</span><span class="nav-count">485</span></a></li><li><a class="nav-link" href="keys.html" aria-current="page"><span>Keys</span><span class="nav-count">39</span></a></li><li><a class="nav-link" href="collectibles.html"><span>Collectibles</span><span class="nav-count">677</span></a></li><li><a class="nav-link" href="agents.html"><span>Agents</span><span class="nav-count">63</span></a></li><li><a class="nav-link" href="patches.html"><span>Patches</span><span class="nav-count">112</span></a></li><li><a class="nav-link" href="graffiti.html"><span>Graffiti</span><span class="nav-count">2,144</span></a></li><li><a class="nav-link" href="music-kits.html"><span>Music kits</span><span class="nav-count">207</span></a></li><li><a class="nav-link" href="base-weapons.html"><span>Base weapons</span><span class="nav-count">75</span></a></li><li><a class="nav-link" href="highlights.html"><span>Highlights</span><span class="nav-count">926</span></a></li><li><a class="nav-link" href="pets.html"><span>Pets</span><span class="nav-count">36</span></a></li><li><a class="nav-link" href="tools.html"><span>Tools</span><span class="nav-count">5</span></a></li><li><a class="nav-link" href="all.html"><span>All items</span><span class="nav-count">50,377</span></a></li><li><a class="nav-link" href="inventory.html"><span>Inventory</span><span class="nav-count"></span></a></li></ul></div>
+                    <hr class="nav-sep" />
+                    <ul class="nav-extra">
+                        <li><a class="nav-link" href="https://github.com/ByMykel/CSGO-API" target="_blank" rel="noopener"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.67 0 8.2c0 3.63 2.29 6.7 5.47 7.78.4.07.55-.17.55-.39 0-.19-.01-.84-.01-1.53-2.01.38-2.53-.5-2.69-.96-.09-.24-.48-.96-.82-1.16-.28-.15-.68-.53-.01-.54.63-.01 1.08.59 1.23.84.72 1.24 1.87.89 2.33.68.07-.53.28-.89.51-1.1-1.78-.2-3.64-.91-3.64-4.05 0-.89.31-1.63.82-2.2-.08-.21-.36-1.05.08-2.17 0 0 .67-.22 2.2.84.64-.18 1.32-.28 2-.28.68 0 1.36.09 2 .28 1.53-1.07 2.2-.84 2.2-.84.44 1.13.16 1.97.08 2.17.51.57.82 1.3.82 2.2 0 3.15-1.87 3.84-3.65 4.05.29.26.54.75.54 1.52 0 1.1-.01 1.98-.01 2.26 0 .22.15.47.55.39C13.71 14.9 16 11.82 16 8.2 16 3.67 12.42 0 8 0"/></svg>GitHub</span></a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main id="content">
+                
+                <h1>Keys</h1>
+                <p class="subtitle">Case keys and which cases they open.</p>
+                <a class="md-link" href="keys.json.md"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="currentColor"/><path d="M5.5 15V9l2.5 3 2.5-3v6M15.5 9v6m-2-2 2 2 2-2" fill="none" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>View as Markdown</a>
+
+                <h2 id="request">Request</h2>
+                <div class="meta"><span>39 items</span><span>33 KB</span><a href="https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/keys.json" target="_blank" rel="noopener">Open raw file ↗</a></div>
+                <div class="code-block"><div class="code-head"><div class="code-tabs" role="tablist" aria-label="keys.json"><button type="button" role="tab" id="cb17-t0" aria-controls="cb17-p0" aria-selected="true">URL</button><button type="button" role="tab" id="cb17-t1" aria-controls="cb17-p1" aria-selected="false" tabindex="-1">curl</button><button type="button" role="tab" id="cb17-t2" aria-controls="cb17-p2" aria-selected="false" tabindex="-1">JavaScript</button><button type="button" role="tab" id="cb17-t3" aria-controls="cb17-p3" aria-selected="false" tabindex="-1">Python</button></div><button type="button" class="copy" aria-label="Copy code"></button></div><pre id="cb17-p0" role="tabpanel" aria-labelledby="cb17-t0"><code>https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/keys.json</code></pre><pre id="cb17-p1" role="tabpanel" aria-labelledby="cb17-t1" hidden><code>curl -L https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/keys.json -o keys.json</code></pre><pre id="cb17-p2" role="tabpanel" aria-labelledby="cb17-t2" hidden><code>const res = await fetch(&quot;https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/keys.json&quot;);
+const keys = await res.json();</code></pre><pre id="cb17-p3" role="tabpanel" aria-labelledby="cb17-t3" hidden><code>import requests
+
+keys = requests.get(&quot;https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/keys.json&quot;).json()</code></pre></div>
+                
+
+                <h2 id="schema">Schema</h2>
+                <p>An array of objects. Fields marked optional aren't on every item.</p><div class="table-wrap"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td><span class="type">string</span></td><td>Unique identifier</td></tr>
+<tr><td><code>name</code></td><td><span class="type">string</span></td><td>Display name</td></tr>
+<tr><td><code>description</code></td><td><span class="type">string</span></td><td>In-game description, may contain HTML</td></tr>
+<tr><td><code>def_index</code></td><td><span class="type">string</span></td><td>Definition index from items_game</td></tr>
+<tr><td><code>crates</code></td><td><span class="type">object[]</span><div class="shape">{ id, name, image }</div></td><td>Crates containing this item</td></tr>
+<tr><td><code>market_hash_name</code></td><td><span class="type">string | null</span></td><td>Steam Community Market name</td></tr>
+<tr><td><code>marketable</code></td><td><span class="type">boolean</span></td><td>Can be sold on the Steam Market</td></tr>
+<tr><td><code>image</code></td><td><span class="type">string</span></td><td>Image URL</td></tr>
+<tr><td><code>original</code></td><td><span class="type">object</span><div class="shape">{ item_name, image_inventory }</div></td><td>Raw values from the game files</td></tr>
+</tbody></table></div>
+
+                <h2 id="example">Example</h2>
+                <p>A real item from the English file, with long arrays and text cut short.</p>
+                <div class="code-block"><div class="code-head"><span class="code-label">Response</span><button type="button" class="copy" aria-label="Copy code"></button></div><div class="scroll"><pre id="cb18-p0"><code>[
+  {
+    <span class="t-key">id</span>: <span class="t-str">&quot;key-1203&quot;</span>,
+    <span class="t-key">name</span>: <span class="t-str">&quot;CS:GO Case Key&quot;</span>,
+    <span class="t-key">description</span>: <span class="t-str">&quot;This key will open any Valve Series Weapon Case. Non-Valve Series cases (e.g. eSports Case) require their own key to open.&quot;</span>,
+    <span class="t-key">def_index</span>: <span class="t-str">&quot;1203&quot;</span>,
+    <span class="t-key">crates</span>: [
+      {
+        <span class="t-key">id</span>: <span class="t-str">&quot;crate-4001&quot;</span>,
+        <span class="t-key">name</span>: <span class="t-str">&quot;CS:GO Weapon Case&quot;</span>,
+        <span class="t-key">image</span>: <span class="t-str">&quot;https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XsnXwtmkJjSU91dh8bji61XxRCKg0MSz_nUDv…&quot;</span>,
+      },
+      {
+        <span class="t-key">id</span>: <span class="t-str">&quot;crate-4003&quot;</span>,
+        <span class="t-key">name</span>: <span class="t-str">&quot;Operation Bravo Case&quot;</span>,
+        <span class="t-key">image</span>: <span class="t-str">&quot;https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XsnXwtmkJjSU91dh8bj7-lz1QAn4kZjf9CsVu…&quot;</span>,
+      },
+      <span class="t-comment">// 2 more</span>
+    ],
+    <span class="t-key">market_hash_name</span>: <span class="t-str">&quot;CS:GO Case Key&quot;</span>,
+    <span class="t-key">marketable</span>: <span class="t-bool">true</span>,
+    <span class="t-key">image</span>: <span class="t-str">&quot;https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJG51EejH-HRwtquO0SU5EVwy4zx8xe1EU_3yZfj_HEM7…&quot;</span>,
+    <span class="t-key">original</span>: {
+      <span class="t-key">item_name</span>: <span class="t-str">&quot;#CSGO_Tool_WeaponCase_Key&quot;</span>,
+      <span class="t-key">image_inventory</span>: <span class="t-str">&quot;econ/tools/weapon_case_key&quot;</span>,
+    },
+  },
+  <span class="t-comment">// 38 more</span>
+]</code></pre></div></div>
+
+                <nav class="pager" aria-label="Pagination"><a href="crates.html"><small>Previous</small>Crates</a><a href="collectibles.html" style="text-align:right"><small>Next</small>Collectibles</a></nav>
+            </main>
+
+            <aside class="toc" aria-label="On this page">
+                <p class="toc-title">On this page</p>
+                <ul>
+                    <li><a href="#request">Request</a></li><li><a href="#schema">Schema</a></li><li><a href="#example">Example</a></li>
+                </ul>
+            </aside>
+        </div>
+
+        <script>
+            (() => {
+                const icons = {
+                    copy: '<svg class="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+                    check: '<svg class="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>',
+                };
+
+                // Old single-page anchors, so existing links still land somewhere useful
+                const legacy = {
+                    "#list-all": "all", "#list-skins": "skins", "#list-skins-not-grouped": "skins-not-grouped",
+                    "#list-stickers": "stickers", "#list-sticker-slabs": "sticker-slabs", "#list-keychain": "keychains",
+                    "#list-collections": "collections", "#list-crates": "crates", "#list-keys": "keys",
+                    "#list-collectibles": "collectibles", "#list-agents": "agents", "#list-patches": "patches",
+                    "#list-graffiti": "graffiti", "#list-music-kits": "music-kits", "#list-base-weapons": "base-weapons",
+                    "#list-highlights": "highlights", "#list-pets": "pets", "#inventory": "inventory",
+                };
+                if (legacy[location.hash]) location.replace(legacy[location.hash] + ".html");
+
+                // Copy buttons
+                document.querySelectorAll(".code-block").forEach(block => {
+                    const btn = block.querySelector(".copy");
+                    if (!btn) return;
+                    btn.innerHTML = icons.copy + icons.check;
+                    btn.addEventListener("click", async () => {
+                        const panel = block.querySelector("pre:not([hidden])");
+                        await navigator.clipboard.writeText(panel.innerText.trim());
+                        btn.dataset.copied = "";
+                        setTimeout(() => delete btn.dataset.copied, 1500);
+                    });
+                });
+
+                // Code tabs
+                document.querySelectorAll(".code-tabs").forEach(list => {
+                    const tabs = [...list.querySelectorAll("[role=tab]")];
+                    const select = tab => {
+                        tabs.forEach(t => {
+                            const on = t === tab;
+                            t.setAttribute("aria-selected", on);
+                            t.tabIndex = on ? 0 : -1;
+                            document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+                        });
+                        localStorage.setItem("csgo-api-snippet", tab.textContent);
+                    };
+                    tabs.forEach((tab, i) => {
+                        tab.addEventListener("click", () => select(tab));
+                        tab.addEventListener("keydown", e => {
+                            const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+                            if (!d) return;
+                            const next = tabs[(i + d + tabs.length) % tabs.length];
+                            select(next);
+                            next.focus();
+                        });
+                    });
+                    const pref = tabs.find(t => t.textContent === localStorage.getItem("csgo-api-snippet"));
+                    if (pref) select(pref);
+                });
+
+                // Mobile nav
+                const toggle = document.getElementById("nav-toggle");
+                const setNav = open => {
+                    document.body.classList.toggle("nav-open", open);
+                    toggle.setAttribute("aria-expanded", open);
+                };
+                toggle.addEventListener("click", () => setNav(!document.body.classList.contains("nav-open")));
+                document.getElementById("scrim").addEventListener("click", () => setNav(false));
+
+                // Highlight the current section in the toc
+                const tocLinks = [...document.querySelectorAll(".toc a")];
+                const observer = new IntersectionObserver(
+                    entries => {
+                        entries.forEach(entry => {
+                            if (!entry.isIntersecting) return;
+                            tocLinks.forEach(a => a.classList.toggle("active", a.hash === "#" + entry.target.id));
+                        });
+                    },
+                    { rootMargin: "0px 0px -70% 0px" }
+                );
+                document.querySelectorAll("main h2[id]").forEach(h => observer.observe(h));
+            })();
+        </script>
+    </body>
+</html>
