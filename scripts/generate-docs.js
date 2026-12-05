@@ -1,169 +1,242 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { LANGUAGES_URL } from "../constants.js";
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const ROOT = path.join(path.dirname(__filename), "..");
+const API_DIR = path.join(ROOT, "public", "api");
+const DOCS_DIR = path.join(ROOT, "public", "docs");
 
-// Configuration for all endpoints
+const RAW_BASE = "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api";
+const DOCS_URL = "https://bymykel.github.io/CSGO-API";
+const REPO_URL = "https://github.com/ByMykel/CSGO-API";
+const SAMPLE_LANG = "en";
+
 const endpoints = [
     {
-        id: "list-all",
-        title: "List all",
-        description: "Object with all items accessible by their id.",
-        endpoint: "/all.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/all.json",
-        jsonFile: "public/api/en/all.json",
-        isObject: true, // Special case - it's an object, not an array
-    },
-    {
-        id: "list-skins",
-        title: "List skins",
-        description: "Returns an array of all weapon skins grouped by pattern and wear condition.",
-        endpoint: "/skins.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/skins.json",
-        jsonFile: "public/api/en/skins.json",
-    },
-    {
-        id: "list-skins-not-grouped",
-        title: "List skins not grouped",
-        description: "Returns an array of all weapon skins with each wear condition as a separate item.",
-        endpoint: "/skins_not_grouped.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/skins_not_grouped.json",
-        jsonFile: "public/api/en/skins_not_grouped.json",
-    },
-    {
-        id: "list-stickers",
-        title: "List stickers",
-        description: "Returns an array of all available stickers.",
-        endpoint: "/stickers.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/stickers.json",
-        jsonFile: "public/api/en/stickers.json",
-    },
-    {
-        id: "list-sticker-slabs",
-        title: "List sticker slabs",
-        description: "Returns an array of sticker slabs (sealed stickers that can be opened).",
-        endpoint: "/sticker_slabs.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/sticker_slabs.json",
-        jsonFile: "public/api/en/sticker_slabs.json",
-    },
-    {
-        id: "list-keychain",
-        title: "List keychains",
-        description: "Returns an array of all weapon charms/keychains.",
-        endpoint: "/keychains.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/keychains.json",
-        jsonFile: "public/api/en/keychains.json",
-    },
-    {
-        id: "list-collections",
-        title: "List collections",
-        description: "Returns an array of all weapon skin collections.",
-        endpoint: "/collections.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/collections.json",
-        jsonFile: "public/api/en/collections.json",
-    },
-    {
-        id: "list-crates",
-        title: "List crates",
+        id: "skins",
+        file: "skins.json",
+        title: "Skins",
         description:
-            "This list includes cases, capsules, graffiti boxes, music kit boxes and souvenir packages.",
-        endpoint: "/crates.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/crates.json",
-        jsonFile: "public/api/en/crates.json",
+            "Every weapon, knife and glove skin. One entry per skin, with its wears and whether it comes in StatTrak or Souvenir.",
+        notes: [
+            "`weapon.weapon_id` and `paint_index` together identify the skin in the game files.",
+            "`wears` only lists the wears the skin can actually have, based on its float range.",
+            "Each Doppler and Gamma Doppler phase is its own entry, with a `phase` field.",
+        ],
     },
     {
-        id: "list-keys",
-        title: "List keys",
-        description: "Returns an array of all case keys.",
-        endpoint: "/keys.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/keys.json",
-        jsonFile: "public/api/en/keys.json",
+        id: "skins-not-grouped",
+        file: "skins_not_grouped.json",
+        title: "Skins not grouped",
+        description:
+            "The same skins, with one entry per wear and per StatTrak or Souvenir version. Handy when you need one row per Steam Market listing.",
+        notes: [
+            "`skin_id` points to the skin in `skins.json`.",
+            "`market_hash_name` is the exact name used on the Steam Community Market.",
+        ],
     },
     {
-        id: "list-collectibles",
-        title: "List collectibles",
-        description: "Returns an array of all collectible items (coins, medals, etc.).",
-        endpoint: "/collectibles.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/collectibles.json",
-        jsonFile: "public/api/en/collectibles.json",
+        id: "stickers",
+        file: "stickers.json",
+        title: "Stickers",
+        description: "Every sticker: tournament, team, player autographs and the rest.",
     },
     {
-        id: "list-agents",
-        title: "List agents",
-        description: "Returns an array of all player agents/characters.",
-        endpoint: "/agents.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/agents.json",
-        jsonFile: "public/api/en/agents.json",
+        id: "sticker-slabs",
+        file: "sticker_slabs.json",
+        title: "Sticker slabs",
+        description: "Stickers sealed in a slab that hangs on a weapon like a charm.",
     },
     {
-        id: "list-patches",
-        title: "List patches",
-        description: "Returns an array of all agent patches.",
-        endpoint: "/patches.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/patches.json",
-        jsonFile: "public/api/en/patches.json",
+        id: "keychains",
+        file: "keychains.json",
+        title: "Keychains",
+        description: "Charms you can hang on weapons.",
     },
     {
-        id: "list-graffiti",
-        title: "List graffiti",
-        description: "Returns an array of all graffiti items.",
-        endpoint: "/graffiti.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/graffiti.json",
-        jsonFile: "public/api/en/graffiti.json",
+        id: "collections",
+        file: "collections.json",
+        title: "Collections",
+        description: "Skin collections and the items in each one.",
     },
     {
-        id: "list-music-kits",
-        title: "List music kits",
-        description: "Returns an array of all music kits.",
-        endpoint: "/music_kits.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/music_kits.json",
-        jsonFile: "public/api/en/music_kits.json",
+        id: "crates",
+        file: "crates.json",
+        title: "Crates",
+        description:
+            "Cases, souvenir packages, capsules (sticker, autograph, patch, pin), graffiti boxes and music kit boxes.",
+        notes: [
+            "`contains` has the regular drops. `contains_rare` has the knives and gloves (the gold slot).",
+        ],
     },
     {
-        id: "list-base-weapons",
-        title: "List base weapons",
-        description: "Returns an array of all base weapons and default items (gloves, knives, etc.).",
-        endpoint: "/base_weapons.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/base_weapons.json",
-        jsonFile: "public/api/en/base_weapons.json",
+        id: "keys",
+        file: "keys.json",
+        title: "Keys",
+        description: "Case keys and which cases they open.",
     },
     {
-        id: "list-highlights",
-        title: "List highlights",
-        description: "Returns an array of tournament highlight charms.",
-        endpoint: "/highlights.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/highlights.json",
-        jsonFile: "public/api/en/highlights.json",
+        id: "collectibles",
+        file: "collectibles.json",
+        title: "Collectibles",
+        description: "Coins, pins, service medals, trophies, operation passes and souvenir tokens.",
     },
     {
-        id: "list-pets",
-        title: "List pets",
-        description: "Returns an array of pets, one entry per pet and style (breed color).",
-        endpoint: "/pets.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/pets.json",
-        jsonFile: "public/api/en/pets.json",
+        id: "agents",
+        file: "agents.json",
+        title: "Agents",
+        description: "Agents (player models) for both sides.",
+    },
+    {
+        id: "patches",
+        file: "patches.json",
+        title: "Patches",
+        description: "Patches you can put on agents.",
+    },
+    {
+        id: "graffiti",
+        file: "graffiti.json",
+        title: "Graffiti",
+        description: "Sealed graffiti. The ones that come in several colors get one entry per color.",
+    },
+    {
+        id: "music-kits",
+        file: "music_kits.json",
+        title: "Music kits",
+        description: "Music kits, StatTrak versions included.",
+    },
+    {
+        id: "base-weapons",
+        file: "base_weapons.json",
+        title: "Base weapons",
+        description: "Weapons, knives and gloves with no skin on them.",
+    },
+    {
+        id: "highlights",
+        file: "highlights.json",
+        title: "Highlights",
+        description:
+            "Souvenir highlight charms. Each one is a round from a Major match and comes with a video and thumbnail.",
+    },
+    {
+        id: "pets",
+        file: "pets.json",
+        title: "Pets",
+        description:
+            "Pet chickens, one entry per pet and style. Adult chickens have a `style` (their breed color), the egg and the chick don't.",
+        notes: [
+            "The game doesn't have inventory images for chickens, so the [image tracker](https://github.com/ByMykel/counter-strike-image-tracker) renders them from the 3D models.",
+        ],
+    },
+    {
+        id: "tools",
+        file: "tools.json",
+        title: "Tools",
+        description: "Name tags, the StatTrak swap tool, storage units and other tools.",
+    },
+    {
+        id: "all",
+        file: "all.json",
+        title: "All items",
+        description: "Every item from every list in a single object, keyed by `id`.",
+        kind: "keyed",
+        notes: ["This one is huge. Use the smaller lists unless you need to look up any item by `id`."],
     },
     {
         id: "inventory",
+        file: "inventory.json",
         title: "Inventory",
         description:
-            "All items grouped by category for easy lookup. Skins use weapon_id and paint_index as keys, while other categories use def_index.",
-        endpoint: "/inventory.json",
-        url: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/inventory.json",
-        jsonFile: "public/api/en/inventory.json",
-        isInventory: true,
+            "A slim lookup table for matching items from a Steam inventory. Each item only has `name`, `rarity`, `marketable` and `image`.",
+        kind: "inventory",
+        notes: [
+            "`skins` is keyed by `weapon_id`, then `paint_index`.",
+            "`pets` is keyed by `<pet_id>_<style>`, or `<pet_id>` for pets without styles.",
+            "Every other category is keyed by `def_index`.",
+        ],
     },
 ];
 
-// Function to get type of a value
-function getType(value) {
-    if (value === null) return "null";
-    if (Array.isArray(value)) return "array";
-    if (typeof value === "object") return "object";
-    return typeof value;
-}
+const FIELD_DESCRIPTIONS = {
+    id: "Unique identifier",
+    name: "Display name",
+    description: "In-game description, may contain HTML",
+    image: "Image URL",
+    rarity: "Rarity name and hex color",
+    weapon: "Weapon the item belongs to",
+    category: "Inventory category",
+    pattern: "Finish (paint kit)",
+    min_float: "Lowest possible float",
+    max_float: "Highest possible float",
+    wears: "Wear names the skin can drop in",
+    stattrak: "StatTrak variant exists",
+    souvenir: "Souvenir variant exists",
+    collections: "Collections containing this item",
+    crates: "Crates containing this item",
+    tournament: "Tournament information",
+    team: "Team side (CT, T or both)",
+    type: "Item type",
+    effect: "Sticker effect (Foil, Holo, Glitter...)",
+    market_hash_name: "Steam Community Market name",
+    def_index: "Definition index from items_game",
+    exclusive: "Exclusive item",
+    genuine: "Genuine item",
+    marketable: "Can be sold on the Steam Market",
+    model_player: "Player model path",
+    tournament_player: "Tournament player name",
+    tournament_event: "Tournament event name",
+    team0: "First team name",
+    team1: "Second team name",
+    stage: "Tournament stage",
+    map: "Map name",
+    video: "Video URL",
+    thumbnail: "Thumbnail image URL",
+    rental: "Rental crate",
+    first_sale_date: "First sale date",
+    release_date: "Release date, can differ from the first_sale_date of the linked crate",
+    contains: "Items that can drop",
+    contains_rare: "Rare special items (knives, gloves)",
+    skin_id: "Id of the grouped skin in skins.json",
+    wear: "Wear of this entry",
+    style: "Finish style",
+    original: "Raw values from the game files",
+    tint: "Graffiti tint with hex color",
+    color_index: "Graffiti tint index",
+    icon_base: "Keychain family",
+    phase: "Doppler phase",
+    special_notes: "Trivia about the item, each with a source link",
+    player: "Player information",
+    premier_season: "Premier season number",
+    loot_list: "Loot list information",
+    paint_index: "Paint kit index",
+    legacy_model: "Uses the legacy (CS:GO) weapon model",
+};
+
+// ---------- helpers ----------
+
+const read = (lang, file) => JSON.parse(fs.readFileSync(path.join(API_DIR, lang, file), "utf8"));
+
+const escapeHtml = s =>
+    String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// Turns `code` and [text](url) from the endpoint config into HTML
+const inlineMd = s =>
+    escapeHtml(s)
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+
+const formatSize = bytes => {
+    if (bytes >= 1e6) return `${(bytes / 1e6).toFixed(1)} MB`;
+    return `${Math.max(1, Math.round(bytes / 1e3))} KB`;
+};
+
+const formatCount = n => n.toLocaleString("en-US");
+
+const typeOf = v => (v === null ? "null" : Array.isArray(v) ? "array" : typeof v);
+
+// ---------- schema inference ----------
 
 // Walks every item so fields that are null or missing on the first item still get the right type
 function collectFields(items) {
@@ -177,319 +250,608 @@ function collectFields(items) {
             if (!(key in info)) {
                 // Keep optional fields next to the field they follow in the item
                 keys.splice(previous === null ? 0 : keys.indexOf(previous) + 1, 0, key);
-                info[key] = { types: new Set(), nullable: false, count: 0 };
+                info[key] = {
+                    types: new Set(),
+                    elemTypes: new Set(),
+                    sub: new Set(),
+                    nullable: false,
+                    count: 0,
+                };
             }
 
-            info[key].count++;
-            if (value === null) info[key].nullable = true;
-            else info[key].types.add(getType(value));
+            const f = info[key];
+            f.count++;
+            if (value === null) f.nullable = true;
+            else f.types.add(typeOf(value));
+
+            const nested = Array.isArray(value) ? value : [value];
+            for (const v of nested) {
+                if (Array.isArray(value) && v !== undefined) f.elemTypes.add(typeOf(v));
+                if (v && typeof v === "object" && !Array.isArray(v))
+                    Object.keys(v).forEach(k => f.sub.add(k));
+            }
 
             previous = key;
         }
     }
 
-    return keys.map(key => ({
-        key,
-        types: [...info[key].types],
-        nullable: info[key].nullable,
-        optional: info[key].count < items.length,
-    }));
-}
+    return keys.map(key => {
+        const f = info[key];
+        const types = [...f.types];
+        const sub = [...f.sub];
+        const shape = sub.length ? `{ ${sub.join(", ")} }` : "";
 
-// Function to analyze object structure
-function analyzeStructure(items) {
-    const fields = [];
-
-    for (const { key, types, nullable, optional } of collectFields(items)) {
-        let description = "";
-
-        // Generate description based on key name
-        if (key === "id") description = "Unique identifier";
-        else if (key === "name") description = "Item name";
-        else if (key === "description") description = "Item description";
-        else if (key === "image") description = "Image URL";
-        else if (key === "rarity") description = "Rarity with color";
-        else if (key === "weapon") description = "Weapon information";
-        else if (key === "pattern") description = "Pattern/skin design";
-        else if (key === "wears") description = "Available wear conditions";
-        else if (key === "collections") description = "Collections containing this item";
-        else if (key === "crates") description = "Crates containing this item";
-        else if (key === "tournament") description = "Tournament information";
-        else if (key === "team") description = "Team information (CT/T)";
-        else if (key === "type") description = "Item type";
-        else if (key === "effect") description = "Sticker effect (Foil, Holo, etc.)";
-        else if (key === "market_hash_name") description = "Market hash name";
-        else if (key === "def_index") description = "Definition index";
-        else if (key === "exclusive") description = "Whether it's exclusive";
-        else if (key === "genuine") description = "Whether it's genuine";
-        else if (key === "marketable") description = "Whether it's marketable";
-        else if (key === "model_player") description = "Player model path";
-        else if (key === "tournament_player") description = "Tournament player name";
-        else if (key === "tournament_event") description = "Tournament event name";
-        else if (key === "team0") description = "First team name";
-        else if (key === "team1") description = "Second team name";
-        else if (key === "stage") description = "Tournament stage";
-        else if (key === "map") description = "Map name";
-        else if (key === "video") description = "Video URL";
-        else if (key === "thumbnail") description = "Thumbnail image URL";
-        else if (key === "rental") description = "Whether it's a rental";
-        else if (key === "first_sale_date") description = "First sale date";
-        else if (key === "release_date")
-            description = "Release date, can differ from the first_sale_date of the linked crate";
-        else if (key === "contains") description = "Items that can be obtained";
-        else if (key === "contains_rare") description = "Rare items (knives, etc.)";
-        else if (key === "skin_id") description = "Reference to grouped skin";
-        else if (key === "wear") description = "Specific wear condition";
-        else if (key === "style") description = "Finish style information";
-        else if (key === "original") description = "Original item data";
-        else if (key === "tint") description = "Graffiti tint with hex color";
-        else if (key === "color_index") description = "Graffiti tint index";
-        else if (key === "icon_base") description = "Keychain family";
-        else if (key === "phase") description = "Doppler phase";
-        else if (key === "special_notes")
-            description = "Interesting facts about the item, each with a source link";
-        else if (key === "player") description = "Player information";
-        else if (key === "premier_season") description = "Premier season number";
-        else if (key === "loot_list") description = "Loot list information";
-        else if (key === "paint_index") description = "Paint kit index";
-        else description = `${key.replace(/_/g, " ")}`;
-
-        // Fields that are always null have no other type to show, assume string
-        let typeStr = (types.length > 0 ? types : ["string"]).join("|");
-        if (nullable) typeStr += "|null";
-        if (optional) typeStr += ", optional";
-
-        fields.push({
-            key,
-            type: typeStr,
-            description,
-            isObject: types.includes("object"),
-            isArray: types.includes("array"),
+        const parts = (types.length ? types : ["string"]).map(t => {
+            if (t === "array") {
+                const elem = [...f.elemTypes].filter(e => e !== "null").join("|") || "any";
+                return elem === "object" ? "object[]" : `${elem}[]`;
+            }
+            return t;
         });
-    }
+        if (f.nullable) parts.push("null");
 
-    return fields;
-}
-
-// Function to generate Response Structure HTML
-function generateResponseStructure(items, isObject = false, isInventory = false) {
-    if (isInventory) {
-        return `
-                            <div class="structure-item">
-                                <span class="structure-key">Object</span> with categories:
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">skins</span>
-                                <span class="structure-type type-object">(object)</span> - Keyed by weapon_id, then paint_index
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">crates</span>
-                                <span class="structure-type type-object">(object)</span> - Keyed by def_index
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">collectibles</span>
-                                <span class="structure-type type-object">(object)</span> - Keyed by def_index
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">stickers</span>
-                                <span class="structure-type type-object">(object)</span> - Keyed by def_index
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">graffiti</span>
-                                <span class="structure-type type-object">(object)</span> - Keyed by def_index
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">music_kits</span>
-                                <span class="structure-type type-object">(object)</span> - Keyed by def_index
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">keychains</span>
-                                <span class="structure-type type-object">(object)</span> - Keyed by def_index
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">highlights</span>
-                                <span class="structure-type type-object">(object)</span> - Keyed by def_index
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">agents</span>
-                                <span class="structure-type type-object">(object)</span> - Keyed by def_index
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">patches</span>
-                                <span class="structure-type type-object">(object)</span> - Keyed by def_index
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">keys</span>
-                                <span class="structure-type type-object">(object)</span> - Keyed by def_index
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">sticker_slabs</span>
-                                <span class="structure-type type-object">(object)</span> - Keyed by def_index
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">tools</span>
-                                <span class="structure-type type-object">(object)</span> - Keyed by def_index
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">pets</span>
-                                <span class="structure-type type-object">(object)</span> - Keyed by pet id and style (&lt;pet_id&gt;_&lt;style&gt;)
-                            </div>
-                            <div class="structure-item mt-3">
-                                Each item has:
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">name</span>
-                                <span class="structure-type type-string">(string)</span> - Item name
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">rarity</span>
-                                <span class="structure-type type-object">(object|null)</span> - Rarity with color
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">marketable</span>
-                                <span class="structure-type type-boolean">(boolean)</span> - Whether it's marketable
-                            </div>
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">image</span>
-                                <span class="structure-type type-string">(string)</span> - Image URL
-                            </div>`;
-    }
-
-    if (isObject) {
-        // Special handling for "list-all" which is an object
-        return `
-                            <div class="structure-item">
-                                <span class="structure-key">Object</span> with all items accessible by their id:
-                            </div>
-                            <div class="structure-item ml-4">
-                                Each key is an item <span class="structure-key">id</span>
-                                <span class="structure-type type-string">(string)</span>
-                            </div>
-                            <div class="structure-item ml-4">
-                                Each value is an item <span class="structure-key">object</span> containing all item data
-                            </div>`;
-    }
-
-    const fields = analyzeStructure(items);
-
-    let html = `
-                            <div class="structure-item">
-                                <span class="structure-key">Array</span> of objects with:
-                            </div>`;
-
-    fields.forEach(field => {
-        // Extract base type for class (handle cases like "string|null")
-        const baseType = field.type.split(/[|,]/)[0].split("[")[0];
-        html += `
-                            <div class="structure-item ml-4">
-                                <span class="structure-key">${field.key}</span>
-                                <span class="structure-type type-${baseType}">(${field.type})</span> - ${field.description}
-                            </div>`;
+        return {
+            key,
+            type: parts.join(" | "),
+            baseType: types[0] || "null",
+            shape,
+            optional: f.count < items.length,
+            description: FIELD_DESCRIPTIONS[key] || key.replace(/_/g, " "),
+        };
     });
-
-    return html;
 }
 
-// Function to generate endpoint section HTML
-function generateEndpointSection(endpoint, responseStructureHtml) {
+// Picks the most filled-in item so the example shows as many fields as possible
+function pickSample(items) {
+    const score = item =>
+        Object.values(item).filter(v => v !== null && v !== false && !(Array.isArray(v) && v.length === 0))
+            .length;
+    return items.reduce((best, item) => (score(item) > score(best) ? item : best), items[0]);
+}
+
+// ---------- example printer ----------
+
+const MORE = Symbol("more");
+const MAX_ARRAY = 2;
+const MAX_STRING = 160;
+
+// Prints a JS-ish view of the value. `wrap` decides between HTML spans and plain text.
+function printValue(value, wrap, indent = 0) {
+    const pad = "  ".repeat(indent + 1);
+    const end = "  ".repeat(indent);
+
+    if (value === null) return wrap("null", "null");
+    if (typeof value === "boolean") return wrap("bool", String(value));
+    if (typeof value === "number") return wrap("num", String(value));
+    if (typeof value === "string") {
+        const s = value.length > MAX_STRING ? value.slice(0, MAX_STRING) + "…" : value;
+        return wrap("str", JSON.stringify(s));
+    }
+
+    if (Array.isArray(value)) {
+        if (value.length === 0) return "[]";
+        const shown = value.slice(0, MAX_ARRAY).map(v => pad + printValue(v, wrap, indent + 1) + ",");
+        if (value.length > MAX_ARRAY)
+            shown.push(pad + wrap("comment", `// ${value.length - MAX_ARRAY} more`));
+        return `[\n${shown.join("\n")}\n${end}]`;
+    }
+
+    const entries = Object.entries(value);
+    if (entries.length === 0 && !value[MORE]) return "{}";
+    const lines = entries.map(([k, v]) => {
+        const key = /^[a-z_][a-z0-9_]*$/i.test(k) ? k : JSON.stringify(k);
+        return `${pad}${wrap("key", key)}: ${printValue(v, wrap, indent + 1)},`;
+    });
+    if (value[MORE]) lines.push(pad + wrap("comment", `// ${value[MORE]}`));
+    return `{\n${lines.join("\n")}\n${end}}`;
+}
+
+const htmlWrap = (cls, text) => `<span class="t-${cls}">${escapeHtml(text)}</span>`;
+const plainWrap = (_cls, text) => text;
+
+// ---------- data loading ----------
+
+function loadEndpoint(endpoint) {
+    const file = path.join(API_DIR, SAMPLE_LANG, endpoint.file);
+    if (!fs.existsSync(file)) {
+        console.warn(`Warning: ${file} not found, skipping ${endpoint.id}`);
+        return null;
+    }
+
+    const data = read(SAMPLE_LANG, endpoint.file);
+    const size = fs.statSync(file).size;
+
+    if (endpoint.kind === "inventory") {
+        const categories = Object.keys(data);
+        const total = categories.reduce((sum, c) => sum + Object.keys(data[c]).length, 0);
+        const [weaponId, paints] = Object.entries(data.skins)[0];
+        const [paintIndex, skin] = Object.entries(paints)[0];
+        const [crateId, crate] = Object.entries(data.crates)[0];
+
+        const sample = {
+            skins: {
+                [weaponId]: { [paintIndex]: skin, [MORE]: "more paint_index keys" },
+                [MORE]: "more weapon_id keys",
+            },
+            crates: { [crateId]: crate, [MORE]: "more def_index keys" },
+            [MORE]: `${categories.length - 2} more categories`,
+        };
+
+        const fields = [
+            ...categories.map(c => ({
+                key: c,
+                type: "object",
+                baseType: "object",
+                shape: "",
+                optional: false,
+                description:
+                    c === "skins"
+                        ? "Keyed by weapon_id, then paint_index"
+                        : c === "pets"
+                          ? "Keyed by <pet_id>_<style>"
+                          : "Keyed by def_index",
+            })),
+        ];
+        const itemFields = collectFields(Object.values(data.crates));
+
+        return { ...endpoint, size, count: total, sample, fields, itemFields, categories };
+    }
+
+    const items = Array.isArray(data) ? data : Object.values(data);
+    if (items.length === 0) {
+        console.warn(`Warning: ${endpoint.id} is empty, skipping`);
+        return null;
+    }
+
+    const picked = pickSample(items);
+    const sample =
+        endpoint.kind === "keyed"
+            ? { [picked.id]: picked, [MORE]: `${formatCount(items.length - 1)} more ids` }
+            : [picked, `__more__`];
+
+    // Keyed objects describe the value type, arrays describe each element
+    return {
+        ...endpoint,
+        size,
+        count: items.length,
+        sample,
+        fields: endpoint.kind === "keyed" ? [] : collectFields(items),
+    };
+}
+
+// The array sample is [item, "__more__"] so the printer can show a trailing comment
+function printSample(ep, wrap) {
+    if (Array.isArray(ep.sample)) {
+        const item = printValue(ep.sample[0], wrap, 1);
+        return `[\n  ${item},\n  ${wrap("comment", `// ${formatCount(ep.count - 1)} more`)}\n]`;
+    }
+    return printValue(ep.sample, wrap);
+}
+
+const urlFor = (file, lang = SAMPLE_LANG) => `${RAW_BASE}/${lang}/${file}`;
+
+// ---------- shared copy ----------
+
+const SUMMARY = "Every Counter-Strike 2 item in plain JSON, straight from the game files.";
+
+const PURPOSE =
+    "Use it for anything that needs CS2 item data: inventory viewers, trading sites, case opening simulators, loadout builders, Discord bots. Names, rarities, images, which case each skin drops from, all in one place and updated whenever the game is. No API key, nothing to host.";
+
+const TIPS = [
+    "The files are big. Grab the smallest one that has what you need, and leave `all.json` and `skins_not_grouped.json` for when you really need them.",
+    "Every item has an `id` like `crate-4001` or `sticker-1`. Lists point to each other through it: `skins[].crates[].id` is a `crates[].id`.",
+    "`market_hash_name` is the Steam Community Market name, so you can use it to look up prices.",
+    "Names and descriptions are translated. Ids and `market_hash_name` are the same in every language.",
+    "`description` can have HTML in it, straight from the game files.",
+];
+
+// zh-CN would come out as "Chinese (China)"
+const languageName = code =>
+    code === "zh-CN"
+        ? "Simplified Chinese"
+        : new Intl.DisplayNames(["en"], { type: "language" }).of(code) || code;
+
+const camel = s => s.replace(/_(\w)/g, (_, c) => c.toUpperCase());
+
+const snippets = (file, lang = SAMPLE_LANG) => {
+    const url = urlFor(file, lang);
+    const name = file.replace(".json", "");
+    return [
+        { name: "URL", code: url },
+        { name: "curl", code: `curl -L ${url} -o ${file}` },
+        {
+            name: "JavaScript",
+            code: `const res = await fetch("${url}");\nconst ${camel(name)} = await res.json();`,
+        },
+        { name: "Python", code: `import requests\n\n${name} = requests.get("${url}").json()` },
+    ];
+};
+
+// ---------- HTML ----------
+
+const MD_ICON =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="currentColor"/><path d="M5.5 15V9l2.5 3 2.5-3v6M15.5 9v6m-2-2 2 2 2-2" fill="none" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+let blockId = 0;
+
+// Base UI style code block: tab strip or label on top, copy button on the right
+function codeBlock({ label, tabs, scroll = false }) {
+    const id = `cb${blockId++}`;
+    const head =
+        tabs.length > 1
+            ? `<div class="code-tabs" role="tablist" aria-label="${escapeHtml(label || "Snippets")}">${tabs
+                  .map(
+                      (t, i) =>
+                          `<button type="button" role="tab" id="${id}-t${i}" aria-controls="${id}-p${i}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ""}>${escapeHtml(t.name)}</button>`
+                  )
+                  .join("")}</div>`
+            : `<span class="code-label">${escapeHtml(label || tabs[0].name)}</span>`;
+
+    const panels = tabs
+        .map(
+            (t, i) =>
+                `<pre id="${id}-p${i}"${tabs.length > 1 ? ` role="tabpanel" aria-labelledby="${id}-t${i}"` : ""}${i ? " hidden" : ""}><code>${t.html ?? escapeHtml(t.code)}</code></pre>`
+        )
+        .join("");
+
+    return `<div class="code-block"><div class="code-head">${head}<button type="button" class="copy" aria-label="Copy code"></button></div>${scroll ? `<div class="scroll">${panels}</div>` : panels}</div>`;
+}
+
+function fieldsTableHtml(fields) {
+    const rows = fields
+        .map(
+            f =>
+                `<tr><td><code>${escapeHtml(f.key)}</code>${f.optional ? '<span class="opt">optional</span>' : ""}</td><td><span class="type">${escapeHtml(f.type)}</span>${f.shape ? `<div class="shape">${escapeHtml(f.shape)}</div>` : ""}</td><td>${escapeHtml(f.description)}</td></tr>`
+        )
+        .join("\n");
+
+    return `<div class="table-wrap"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>\n${rows}\n</tbody></table></div>`;
+}
+
+function navHtml(eps, current) {
+    const link = (href, label, id) =>
+        `<li><a class="nav-link" href="${href}"${id === current ? ' aria-current="page"' : ""}><span>${escapeHtml(label)}</span></a></li>`;
+
+    const overview = [link("index.html", "Quick start", "index")].join("");
+
+    const endpointLinks = eps
+        .map(
+            ep =>
+                `<li><a class="nav-link" href="${ep.id}.html"${ep.id === current ? ' aria-current="page"' : ""}><span>${escapeHtml(ep.title)}</span><span class="nav-count">${ep.kind === "inventory" ? "" : formatCount(ep.count)}</span></a></li>`
+        )
+        .join("");
+
+    return `<div class="nav-group"><p class="nav-title">Overview</p><ul>${overview}</ul></div><div class="nav-group"><p class="nav-title">Endpoints</p><ul>${endpointLinks}</ul></div>`;
+}
+
+const tocHtml = headings =>
+    headings.map(([id, label]) => `<li><a href="#${id}">${escapeHtml(label)}</a></li>`).join("");
+
+function renderPage(template, { title, description, md, nav, content, toc }) {
+    return template
+        .replaceAll("{{TITLE}}", escapeHtml(`${title} · CSGO API`))
+        .replaceAll("{{DESCRIPTION}}", escapeHtml(description))
+        .replaceAll("{{MD_URL}}", md)
+        .replace("<!-- NAV -->", nav)
+        .replace("<!-- CONTENT -->", content)
+        .replace("<!-- TOC -->", toc);
+}
+
+// Named after the JSON file so agents.md never shows up, agent tools read that name as instructions
+const mdFile = ep => `${ep.file}.md`;
+
+const mdLink = href => `<a class="md-link" href="${href}">${MD_ICON}View as Markdown</a>`;
+
+function indexContent(eps, hosted) {
+    const byId = Object.fromEntries(eps.map(e => [e.id, e]));
+    const stats = [
+        ["Items", byId.all?.count],
+        ["Skins", byId.skins?.count],
+        ["Stickers", byId.stickers?.count],
+        ["Crates", byId.crates?.count],
+    ]
+        .filter(([, n]) => n)
+        .map(
+            ([label, n]) =>
+                `<div class="stat"><span class="stat-num">${formatCount(n)}</span><span class="stat-label">${label}</span></div>`
+        )
+        .join("");
+
+    const hostedNames = hosted.map(l => `${languageName(l)} (<code>${l}</code>)`);
+    const hostedText =
+        hostedNames.length > 1
+            ? `${hostedNames.slice(0, -1).join(", ")} and ${hostedNames.at(-1)}`
+            : hostedNames[0];
+    const allCodes = LANGUAGES_URL.map(l => `<code>${l.folder}</code>`).join(" ");
+
     return `
-                    <div id="${endpoint.id}" class="mb-12">
-                        <h1 class="section-heading">${endpoint.title}</h1>
+                <h1>Quick start</h1>
+                <p class="subtitle">${SUMMARY}</p>
+                <p>${PURPOSE}</p>
+                ${mdLink("index.md")}
+                <div class="stats">${stats}</div>
 
-                        <p class="mt-2 text-base md:text-lg text-slate-700 mb-6 leading-relaxed">
-                            ${endpoint.description}
-                        </p>
+                <h2 id="base-url">Base URL</h2>
+                <p>Every endpoint follows this pattern. Fill in a language and a file name.</p>
+                ${codeBlock({ label: "Base URL", tabs: [{ name: "Base URL", code: `${RAW_BASE}/{language}/{file}` }] })}
+                <p>For example, all the skins in English:</p>
+                ${codeBlock({ label: "Snippets", tabs: snippets("skins.json").slice(1) })}
 
-                        <div class="request-info">
-                            <div class="flex items-center">
-                                <span class="request-method">GET</span>
-                                <span class="font-mono text-slate-200">${endpoint.endpoint}</span>
-                            </div>
-                            <a
-                                href="${endpoint.url}"
-                                target="_blank"
-                                class="hover:scale-110 transition-transform duration-200"
-                            >
-                                <svg
-                                    class="request-icon"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                                    ></path>
-                                </svg>
-                            </a>
-                        </div>
+                <h2 id="languages">Languages</h2>
+                <p>The hosted files come in ${hostedText}. Swap the folder in the URL to switch. The game ships ${LANGUAGES_URL.length} languages, so you can build any of the others yourself.</p>
+                <h3>Build more locally</h3>
+                ${codeBlock({
+                    label: "Terminal",
+                    tabs: [
+                        {
+                            name: "Terminal",
+                            code: "npm install\nnode update.js --languages en,ru,uk\nnode group.js --languages en,ru,uk",
+                        },
+                    ],
+                })}
+                <p>Available codes: ${allCodes}</p>
+                <p>Use <code>--languages all</code> for every language. <code>--force</code> skips the manifest cache check.</p>
+                <h3>Build more in a fork</h3>
+                <p>Set a <code>LANGUAGES</code> variable under <strong>Settings → Secrets and variables → Actions → Variables</strong> (for example <code>en,ru,uk</code>, or <code>all</code>). Scheduled runs pick it up. For a one-off run, open <strong>Actions → Update and Group JSON API → Run workflow</strong> and fill the <code>languages</code> input.</p>
 
-                        <div class="response-structure">
-                            <h4 class="text-slate-200 font-semibold mb-3">Response Structure</h4>${responseStructureHtml}
-                        </div>
-                    </div>`;
+                <h2 id="llms">Working with LLMs</h2>
+                <p>Every page has a Markdown version. Give your agent one of these:</p>
+                <ul>
+                    <li><a href="llms.txt">llms.txt</a>: short index with every endpoint and its size</li>
+                    <li><a href="llms-full.txt">llms-full.txt</a>: all schemas and examples in one file</li>
+                    <li><code>&lt;file&gt;.json.md</code>: one endpoint, e.g. <a href="skins.json.md">skins.json.md</a></li>
+                </ul>
+                <h3>Good to know</h3>
+                <ul>${TIPS.map(t => `<li>${inlineMd(t)}</li>`).join("")}</ul>
+
+                <p class="footer-note">Not affiliated with Valve. Source on <a href="${REPO_URL}">GitHub</a>.</p>`;
 }
 
-// Main function
+function endpointContent(ep, prev, next) {
+    const notes = ep.notes?.length ? `<ul>${ep.notes.map(n => `<li>${inlineMd(n)}</li>`).join("")}</ul>` : "";
+
+    let schema;
+    if (ep.kind === "keyed") {
+        schema = `<p>An object keyed by item <code>id</code>. Each item looks the same as it does in its own list.</p>`;
+    } else if (ep.kind === "inventory") {
+        schema = `<p>Top level categories:</p>${fieldsTableHtml(ep.fields)}<p>Each item:</p>${fieldsTableHtml(ep.itemFields)}`;
+    } else {
+        schema = `<p>An array of objects. Fields marked optional aren't on every item.</p>${fieldsTableHtml(ep.fields)}`;
+    }
+
+    const pagerLink = (ep, dir) =>
+        ep
+            ? `<a href="${ep.id}.html"${dir === "Next" ? ' style="text-align:right"' : ""}><small>${dir}</small>${escapeHtml(ep.title)}</a>`
+            : "<span></span>";
+
+    return `
+                <h1>${escapeHtml(ep.title)}</h1>
+                <p class="subtitle">${inlineMd(ep.description)}</p>
+                ${mdLink(mdFile(ep))}
+
+                <h2 id="request">Request</h2>
+                <div class="meta"><span>${formatCount(ep.count)} ${ep.kind === "inventory" ? "entries" : "items"}</span><span${ep.size > 20e6 ? ' class="warn"' : ""}>${formatSize(ep.size)}${ep.size > 20e6 ? ", large download" : ""}</span><a href="${urlFor(ep.file)}" target="_blank" rel="noopener">Open raw file ↗</a></div>
+                ${codeBlock({ label: ep.file, tabs: snippets(ep.file) })}
+                ${notes}
+
+                <h2 id="schema">Schema</h2>
+                ${schema}
+
+                <h2 id="example">Example</h2>
+                <p>A real item from the English file, with long arrays and text cut short.</p>
+                ${codeBlock({ label: "Response", tabs: [{ name: "Response", code: printSample(ep, plainWrap), html: printSample(ep, htmlWrap) }], scroll: true })}
+
+                <nav class="pager" aria-label="Pagination">${pagerLink(prev, "Previous")}${pagerLink(next, "Next")}</nav>`;
+}
+
+function writeHtml(eps, hosted) {
+    const template = fs.readFileSync(path.join(DOCS_DIR, "template.html"), "utf8");
+
+    fs.writeFileSync(
+        path.join(DOCS_DIR, "index.html"),
+        renderPage(template, {
+            title: "Quick start",
+            description: `${SUMMARY} ${PURPOSE}`,
+            md: "index.md",
+            nav: navHtml(eps, "index"),
+            content: indexContent(eps, hosted),
+            toc: tocHtml([
+                ["base-url", "Base URL"],
+                ["languages", "Languages"],
+                ["llms", "Working with LLMs"],
+            ]),
+        })
+    );
+
+    eps.forEach((ep, i) => {
+        fs.writeFileSync(
+            path.join(DOCS_DIR, `${ep.id}.html`),
+            renderPage(template, {
+                title: ep.title,
+                description: ep.description.replace(/`/g, ""),
+                md: mdFile(ep),
+                nav: navHtml(eps, ep.id),
+                content: endpointContent(ep, eps[i - 1], eps[i + 1]),
+                toc: tocHtml([
+                    ["request", "Request"],
+                    ["schema", "Schema"],
+                    ["example", "Example"],
+                ]),
+            })
+        );
+    });
+}
+
+// ---------- Markdown for agents ----------
+
+function fieldsTableMd(fields) {
+    const rows = fields.map(
+        f =>
+            `| \`${f.key}\`${f.optional ? " (optional)" : ""} | \`${f.type.replace(/\|/g, "\\|")}\`${f.shape ? ` ${f.shape}` : ""} | ${f.description} |`
+    );
+    return ["| Field | Type | Description |", "| --- | --- | --- |", ...rows].join("\n");
+}
+
+function endpointMd(ep, level = 1) {
+    const h = "#".repeat(level);
+    const out = [
+        `${h} ${ep.title}`,
+        "",
+        ep.description,
+        "",
+        `- URL: ${urlFor(ep.file)}`,
+        `- Other languages: replace \`/${SAMPLE_LANG}/\` with another hosted language code`,
+        `- Size: ${formatSize(ep.size)}, ${formatCount(ep.count)} ${ep.kind === "inventory" ? "entries" : "items"}`,
+        ...(ep.notes || []).map(n => `- ${n}`),
+        "",
+        `${h}# Schema`,
+        "",
+    ];
+
+    if (ep.kind === "keyed") {
+        out.push("An object keyed by item `id`. Each item looks the same as it does in its own list.");
+    } else if (ep.kind === "inventory") {
+        out.push(
+            "Top level categories:",
+            "",
+            fieldsTableMd(ep.fields),
+            "",
+            "Each item:",
+            "",
+            fieldsTableMd(ep.itemFields)
+        );
+    } else {
+        out.push("Array of objects:", "", fieldsTableMd(ep.fields));
+    }
+
+    out.push(
+        "",
+        `${h}# Example`,
+        "",
+        "A real item from the English file, with long arrays and text cut short.",
+        "",
+        "```jsonc",
+        printSample(ep, plainWrap),
+        "```",
+        ""
+    );
+    return out.join("\n");
+}
+
+const introMd = hosted => `> ${SUMMARY}
+
+${PURPOSE}
+
+Every endpoint is a JSON file on GitHub, just GET it.
+
+- Base URL: \`${RAW_BASE}/{language}/{file}\`
+- Hosted languages: ${hosted.map(l => `\`${l}\``).join(", ")}
+- Docs: ${DOCS_URL}/
+- Source: ${REPO_URL}`;
+
+const tipsMd = `## Tips\n\n${TIPS.map(t => `- ${t}`).join("\n")}`;
+
+function writeMarkdown(eps, hosted) {
+    const list = eps
+        .map(
+            ep =>
+                `- [${ep.title}](${DOCS_URL}/${mdFile(ep)}): ${ep.description} \`${ep.file}\`, ${formatSize(ep.size)}`
+        )
+        .join("\n");
+
+    const llms = `# CSGO API
+
+${introMd(hosted)}
+
+## Endpoints
+
+${list}
+
+${tipsMd}
+
+## Optional
+
+- [Everything in one file](${DOCS_URL}/llms-full.txt): every schema and example
+`;
+
+    const index = `# CSGO API
+
+${introMd(hosted)}
+
+## Fetch data
+
+\`\`\`js
+const res = await fetch("${urlFor("skins.json")}");
+const skins = await res.json();
+\`\`\`
+
+## Endpoints
+
+${list}
+
+${tipsMd}
+`;
+
+    const full = `# CSGO API
+
+${introMd(hosted)}
+
+${tipsMd}
+
+${eps.map(ep => endpointMd(ep, 2)).join("\n")}`;
+
+    fs.writeFileSync(path.join(DOCS_DIR, "llms.txt"), llms, "utf8");
+    fs.writeFileSync(path.join(DOCS_DIR, "llms-full.txt"), full, "utf8");
+    fs.writeFileSync(path.join(DOCS_DIR, "index.md"), index, "utf8");
+    eps.forEach(ep => fs.writeFileSync(path.join(DOCS_DIR, mdFile(ep)), endpointMd(ep), "utf8"));
+}
+
+// ---------- README ----------
+
+function buildReadmeTable(eps) {
+    const rows = eps.map(
+        ep =>
+            `| [\`${ep.file}\`](${DOCS_URL}/${ep.id}.html) | ${ep.description.split(". ")[0].replace(/\.$/, "")} | ${formatCount(ep.count)} | ${formatSize(ep.size)} |`
+    );
+    return ["| File | What's inside | Items | Size |", "| --- | --- | ---: | ---: |", ...rows].join("\n");
+}
+
+function updateReadme(eps) {
+    const file = path.join(ROOT, "README.md");
+    const readme = fs.readFileSync(file, "utf8");
+    const re = /(<!-- ENDPOINTS:START -->)[\s\S]*?(<!-- ENDPOINTS:END -->)/;
+    if (!re.test(readme)) return console.warn("Warning: README has no ENDPOINTS markers, skipping");
+    fs.writeFileSync(file, readme.replace(re, `$1\n${buildReadmeTable(eps)}\n$2`), "utf8");
+    console.log("✓ README endpoint table");
+}
+
+// ---------- main ----------
+
 function generateDocs() {
     console.log("Generating documentation...");
 
-    const endpointHtmls = [];
+    const hosted = LANGUAGES_URL.map(l => l.folder).filter(f => fs.existsSync(path.join(API_DIR, f)));
 
-    endpoints.forEach(endpoint => {
+    const eps = [];
+    for (const endpoint of endpoints) {
         try {
-            const jsonPath = path.join(__dirname, "..", endpoint.jsonFile);
-
-            if (!fs.existsSync(jsonPath)) {
-                console.warn(`Warning: ${jsonPath} not found, skipping ${endpoint.id}`);
-                return;
+            const ep = loadEndpoint(endpoint);
+            if (ep) {
+                eps.push(ep);
+                console.log(`✓ ${endpoint.id}`);
             }
-
-            const jsonContent = fs.readFileSync(jsonPath, "utf8");
-            const data = JSON.parse(jsonContent);
-
-            // Arrays are analyzed item by item. Objects and inventory have a fixed structure description.
-            const items = Array.isArray(data) ? data : Object.values(data);
-            if (items.length === 0) {
-                console.warn(`Warning: ${endpoint.id} is empty, skipping`);
-                return;
-            }
-
-            const responseStructureHtml = generateResponseStructure(
-                items,
-                endpoint.isObject,
-                endpoint.isInventory
-            );
-            const endpointHtml = generateEndpointSection(endpoint, responseStructureHtml);
-            endpointHtmls.push(endpointHtml);
-
-            console.log(`✓ Generated ${endpoint.id}`);
         } catch (error) {
             console.error(`Error processing ${endpoint.id}:`, error.message);
         }
-    });
+    }
 
-    // Join endpoints with <hr /> between them (but not after the last one)
-    const endpointsHtml = endpointHtmls.join("\n                    <hr />\n");
+    writeHtml(eps, hosted);
+    writeMarkdown(eps, hosted);
+    updateReadme(eps);
 
-    // Read the template
-    const templatePath = path.join(__dirname, "..", "public", "docs", "template.html");
-    let template = fs.readFileSync(templatePath, "utf8");
-
-    // Replace the placeholder
-    template = template.replace("<!-- ENDPOINTS_PLACEHOLDER -->", endpointsHtml.trim());
-
-    // Write the output
-    const outputPath = path.join(__dirname, "..", "public", "docs", "index.html");
-    fs.writeFileSync(outputPath, template, "utf8");
-
-    console.log(`\n✓ Documentation generated: ${outputPath}`);
+    console.log(`\n✓ Docs written to ${DOCS_DIR}`);
 }
 
-// Run if called directly
 generateDocs();
 
 export { generateDocs };
