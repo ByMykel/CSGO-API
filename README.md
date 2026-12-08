@@ -6,9 +6,6 @@ Every Counter-Strike 2 item in plain JSON, straight from the game files.
 
 [Docs](https://bymykel.github.io/CSGO-API/) · [llms.txt](https://bymykel.github.io/CSGO-API/llms.txt) · [Report an issue](https://github.com/ByMykel/CSGO-API/issues)
 
-![last data update](https://img.shields.io/github/last-commit/ByMykel/CSGO-API/main?path=public%2Fapi&label=data%20updated)
-![license](https://img.shields.io/github/license/ByMykel/CSGO-API)
-
 </div>
 
 Use it for anything that needs CS2 item data: inventory viewers, trading sites, case opening simulators, loadout builders, Discord bots. Names, rarities, images, which case each skin drops from, all in one place and updated whenever the game is. No API key, nothing to host.
