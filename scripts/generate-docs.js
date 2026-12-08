@@ -12,6 +12,7 @@ const RAW_BASE = "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public
 const DOCS_URL = "https://bymykel.github.io/CSGO-API";
 const REPO_URL = "https://github.com/ByMykel/CSGO-API";
 const SAMPLE_LANG = "en";
+const CONTRIBUTORS_CACHE = path.join(DOCS_DIR, "contributors.json");
 
 const endpoints = [
     {
@@ -537,12 +538,102 @@ function renderPage(template, { title, description, md, nav, content, toc }) {
         .replace("<!-- TOC -->", toc);
 }
 
+const IGNORED_CONTRIBUTORS = new Set(["actions-user"]);
+
+async function githubPages(url) {
+    const headers = { Accept: "application/vnd.github+json" };
+    if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+    const items = [];
+    for (let page = 1; ; page++) {
+        const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}per_page=100&page=${page}`, {
+            headers,
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+        const batch = await res.json();
+        items.push(...batch);
+        if (batch.length < 100) return items;
+    }
+}
+
+// Commit authors plus authors of merged PRs. Old history was rewritten to shrink the repo,
+// so some contributors only show up through their PRs now.
+// Falls back to the last fetched list so offline runs and rate limits don't wipe it.
+async function loadContributors() {
+    try {
+        const api = "https://api.github.com/repos/ByMykel/CSGO-API";
+        const [commitAuthors, pulls] = await Promise.all([
+            githubPages(`${api}/contributors`),
+            githubPages(`${api}/pulls?state=closed`),
+        ]);
+
+        const byLogin = new Map();
+        const add = (user, count, url) => {
+            if (user?.type !== "User" || IGNORED_CONTRIBUTORS.has(user.login)) return;
+            const entry = byLogin.get(user.login) ?? {
+                login: user.login,
+                avatar: user.avatar_url,
+                url,
+                count: 0,
+            };
+            entry.count += count;
+            byLogin.set(user.login, entry);
+        };
+        // Commits link wins when someone has both. PR-only contributors lost their commits
+        // in the rewrite, but their merged PRs are still there.
+        commitAuthors.forEach(c =>
+            add(c, c.contributions, `${REPO_URL}/commits?author=${encodeURIComponent(c.login)}`)
+        );
+        pulls
+            .filter(p => p.merged_at)
+            .forEach(p =>
+                add(
+                    p.user,
+                    1,
+                    `${REPO_URL}/pulls?q=${encodeURIComponent(`is:pr is:merged author:${p.user.login}`)}`
+                )
+            );
+
+        const list = [...byLogin.values()]
+            .sort((a, b) => b.count - a.count)
+            .map(({ login, avatar, url }) => ({ login, avatar, url }));
+        fs.writeFileSync(CONTRIBUTORS_CACHE, JSON.stringify(list, null, 4) + "\n", "utf8");
+        return list;
+    } catch (error) {
+        console.warn(`Warning: couldn't fetch contributors (${error.message}), using cache`);
+        return fs.existsSync(CONTRIBUTORS_CACHE)
+            ? JSON.parse(fs.readFileSync(CONTRIBUTORS_CACHE, "utf8"))
+            : [];
+    }
+}
+
+function contributorsHtml(contributors) {
+    if (!contributors.length) return "";
+    const avatars = contributors
+        .map(c => {
+            const login = escapeHtml(c.login);
+            const src = `${c.avatar}${c.avatar.includes("?") ? "&" : "?"}s=88`;
+            return `<a href="${escapeHtml(c.url ?? `https://github.com/${encodeURIComponent(c.login)}`)}" target="_blank" rel="noopener" title="${login}"><img src="${escapeHtml(src)}" alt="${login}" width="44" height="44" loading="lazy"></a>`;
+        })
+        .join("");
+
+    // Styles live here instead of template.html so only this page changes
+    return `
+                <h2 id="contributors">Contributors</h2>
+                <p>Thanks to everyone who has helped out.</p>
+                <style>
+                    .contributor-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+                    .contributor-list img { display: block; width: 44px; height: 44px; border-radius: 50%; background: var(--bg-soft); border: 1px solid var(--border); }
+                    .contributor-list a { border-radius: 50%; }
+                </style>
+                <div class="contributor-list">${avatars}</div>`;
+}
+
 // Named after the JSON file so agents.md never shows up, agent tools read that name as instructions
 const mdFile = ep => `${ep.file}.md`;
 
 const mdLink = href => `<a class="md-link" href="${href}">${MD_ICON}View as Markdown</a>`;
 
-function indexContent(eps, hosted) {
+function indexContent(eps, hosted, contributors) {
     const byId = Object.fromEntries(eps.map(e => [e.id, e]));
     const stats = [
         ["Items", byId.all?.count],
@@ -604,6 +695,7 @@ function indexContent(eps, hosted) {
                 <h3>Good to know</h3>
                 <ul>${TIPS.map(t => `<li>${inlineMd(t)}</li>`).join("")}</ul>
 
+                ${contributorsHtml(contributors)}
                 <p class="footer-note">Not affiliated with Valve. Source on <a href="${REPO_URL}">GitHub</a>.</p>`;
 }
 
@@ -644,7 +736,7 @@ function endpointContent(ep, prev, next) {
                 <nav class="pager" aria-label="Pagination">${pagerLink(prev, "Previous")}${pagerLink(next, "Next")}</nav>`;
 }
 
-function writeHtml(eps, hosted) {
+function writeHtml(eps, hosted, contributors) {
     const template = fs.readFileSync(path.join(DOCS_DIR, "template.html"), "utf8");
 
     fs.writeFileSync(
@@ -654,11 +746,12 @@ function writeHtml(eps, hosted) {
             description: `${SUMMARY} ${PURPOSE}`,
             md: "index.md",
             nav: navHtml(eps, "index"),
-            content: indexContent(eps, hosted),
+            content: indexContent(eps, hosted, contributors),
             toc: tocHtml([
                 ["base-url", "Base URL"],
                 ["languages", "Languages"],
                 ["llms", "Working with LLMs"],
+                ...(contributors.length ? [["contributors", "Contributors"]] : []),
             ]),
         })
     );
@@ -827,7 +920,7 @@ function updateReadme(eps) {
 
 // ---------- main ----------
 
-function generateDocs() {
+async function generateDocs() {
     console.log("Generating documentation...");
 
     const hosted = LANGUAGES_URL.map(l => l.folder).filter(f => fs.existsSync(path.join(API_DIR, f)));
@@ -845,13 +938,13 @@ function generateDocs() {
         }
     }
 
-    writeHtml(eps, hosted);
+    writeHtml(eps, hosted, await loadContributors());
     writeMarkdown(eps, hosted);
     updateReadme(eps);
 
     console.log(`\n✓ Docs written to ${DOCS_DIR}`);
 }
 
-generateDocs();
+await generateDocs();
 
 export { generateDocs };
