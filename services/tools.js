@@ -56,6 +56,12 @@ export const getTools = () => {
             description: $t("chicken_feed_desc"),
             image: cdnImages["econ/pets/chicken_feed_bag"] ?? getImageUrl("econ/pets/chicken_feed_bag"),
             def_index: "4949",
+            levels: [1, 2, 3].map(level => ({
+                level,
+                image:
+                    cdnImages[`econ/pets/chicken_feed_bag_${level}`] ??
+                    getImageUrl(`econ/pets/chicken_feed_bag_${level}`),
+            })),
             original: {
                 image_inventory: "econ/pets/chicken_feed_bag",
             },

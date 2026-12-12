@@ -213,6 +213,7 @@ const FIELD_DESCRIPTIONS = {
     loot_list: "Loot list information",
     paint_index: "Paint kit index",
     legacy_model: "Uses the legacy (CS:GO) weapon model",
+    levels: "Image of each upgrade level",
 };
 
 // ---------- helpers ----------

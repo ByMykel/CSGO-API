@@ -56,7 +56,7 @@ Schemas and real examples for each file are in the [docs](https://bymykel.github
 | [`base_weapons.json`](https://bymykel.github.io/CSGO-API/base-weapons.html) | Weapons, knives and gloves with no skin on them | 75 | 37 KB |
 | [`highlights.json`](https://bymykel.github.io/CSGO-API/highlights.html) | Souvenir highlight charms | 926 | 1.0 MB |
 | [`pets.json`](https://bymykel.github.io/CSGO-API/pets.html) | Pet chickens, one entry per pet and style | 36 | 20 KB |
-| [`tools.json`](https://bymykel.github.io/CSGO-API/tools.html) | Name tags, the StatTrak swap tool, storage units and other tools | 5 | 2 KB |
+| [`tools.json`](https://bymykel.github.io/CSGO-API/tools.html) | Name tags, the StatTrak swap tool, storage units and other tools | 5 | 3 KB |
 | [`all.json`](https://bymykel.github.io/CSGO-API/all.html) | Every item from every list in a single object, keyed by `id` | 50,377 | 83.0 MB |
 | [`inventory.json`](https://bymykel.github.io/CSGO-API/inventory.html) | A slim lookup table for matching items from a Steam inventory | 28,649 | 11.4 MB |
 <!-- ENDPOINTS:END -->
