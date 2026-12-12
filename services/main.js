@@ -847,7 +847,7 @@ export const getManifestId = async () => {
             return Buffer.from(data.content, "base64").toString("utf-8").trim();
         })
         .catch(error => {
-            throw new Error(`Error getting manifestId`);
+            throw new Error(`Error getting manifestId: ${error.message}`);
         });
 };
 
@@ -859,7 +859,7 @@ export const getImagesJsonSha = async () => {
             return data.sha;
         })
         .catch(error => {
-            throw new Error(`Error getting images.json SHA`);
+            throw new Error(`Error getting images.json SHA: ${error.message}`);
         });
 };
 
