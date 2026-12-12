@@ -4,7 +4,7 @@ Name tags, the StatTrak swap tool, storage units and other tools.
 
 - URL: https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/tools.json
 - Other languages: replace `/en/` with another hosted language code
-- Size: 2 KB, 5 items
+- Size: 3 KB, 5 items
 
 ## Schema
 
@@ -17,6 +17,7 @@ Array of objects:
 | `description` | `string` | In-game description, may contain HTML |
 | `image` | `string` | Image URL |
 | `def_index` | `string` | Definition index from items_game |
+| `levels` (optional) | `object[]` { level, image } | Image of each upgrade level |
 | `original` | `object` { image_inventory } | Raw values from the game files |
 
 ## Example
@@ -26,13 +27,24 @@ A real item from the English file, with long arrays and text cut short.
 ```jsonc
 [
   {
-    id: "tool-1",
-    name: "Name Tag",
-    description: "This item will rename a weapon. A custom engraved nameplate will be applied to the weapon and viewable in game.",
-    image: "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJG51EejH-LVxIT5Z3jCtwYt9YLw7F--F0ipzcG3pCQJ6…",
-    def_index: "1200",
+    id: "tool-6",
+    name: "Chicken Feed",
+    description: "Feed your pet to keep it around.",
+    image: "https://cdn.steamstatic.com/apps/730/icons/econ/pets/chicken_feed_bag.99059f52b35728e12a15201dc4b31bece9b290d0.png",
+    def_index: "4949",
+    levels: [
+      {
+        level: 1,
+        image: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/pets/chicken_feed_bag_1_png.png",
+      },
+      {
+        level: 2,
+        image: "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/pets/chicken_feed_bag_2_png.png",
+      },
+      // 1 more
+    ],
     original: {
-      image_inventory: "econ/tools/tag",
+      image_inventory: "econ/pets/chicken_feed_bag",
     },
   },
   // 4 more

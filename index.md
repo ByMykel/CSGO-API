@@ -36,7 +36,7 @@ const skins = await res.json();
 - [Base weapons](https://bymykel.github.io/CSGO-API/base_weapons.json.md): Weapons, knives and gloves with no skin on them. `base_weapons.json`, 37 KB
 - [Highlights](https://bymykel.github.io/CSGO-API/highlights.json.md): Souvenir highlight charms. Each one is a round from a Major match and comes with a video and thumbnail. `highlights.json`, 1.0 MB
 - [Pets](https://bymykel.github.io/CSGO-API/pets.json.md): Pet chickens, one entry per pet and style. Adult chickens have a `style` (their breed color), the egg and the chick don't. `pets.json`, 20 KB
-- [Tools](https://bymykel.github.io/CSGO-API/tools.json.md): Name tags, the StatTrak swap tool, storage units and other tools. `tools.json`, 2 KB
+- [Tools](https://bymykel.github.io/CSGO-API/tools.json.md): Name tags, the StatTrak swap tool, storage units and other tools. `tools.json`, 3 KB
 - [All items](https://bymykel.github.io/CSGO-API/all.json.md): Every item from every list in a single object, keyed by `id`. `all.json`, 83.0 MB
 - [Inventory](https://bymykel.github.io/CSGO-API/inventory.json.md): A slim lookup table for matching items from a Steam inventory. Each item only has `name`, `rarity`, `marketable` and `image`. `inventory.json`, 11.4 MB
 
