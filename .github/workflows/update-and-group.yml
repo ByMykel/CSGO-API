@@ -65,6 +65,13 @@ jobs:
 
       # Commit all changes
       - name: Commit & push changes
+        id: commit
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: ${{ steps.commit-message.outputs.message }}
+
+      - name: Update counter-strike-items
+        if: steps.commit.outputs.changes_detected == 'true'
+        run: gh api repos/ByMykel/counter-strike-items/dispatches -f event_type=csgo-api-updated
+        env:
+          GH_TOKEN: ${{ secrets.PAT_TOKEN }}
