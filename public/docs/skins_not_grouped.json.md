@@ -4,9 +4,10 @@ The same skins, with one entry per wear and per StatTrak or Souvenir version. Ha
 
 - URL: https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/skins_not_grouped.json
 - Other languages: replace `/en/` with another hosted language code
-- Size: 34.3 MB, 22,607 items
+- Size: 34.7 MB, 22,608 items
 - `skin_id` points to the skin in `skins.json`.
 - `market_hash_name` is the exact name used on the Steam Community Market.
+- The Genuine P250 | X-Ray can't be sold, so its `market_hash_name` is `null`.
 
 ## Schema
 
@@ -26,10 +27,11 @@ Array of objects:
 | `wear` (optional) | `object` { id, name } | Wear of this entry |
 | `stattrak` | `boolean` | StatTrak variant exists |
 | `souvenir` (optional) | `boolean` | Souvenir variant exists |
+| `genuine` (optional) | `boolean` | Genuine item |
 | `paint_index` | `string \| null` | Paint kit index |
 | `rarity` | `object` { id, name, color } | Rarity name and hex color |
 | `phase` (optional) | `string` | Doppler phase |
-| `market_hash_name` | `string` | Steam Community Market name |
+| `market_hash_name` | `string \| null` | Steam Community Market name |
 | `special_notes` (optional) | `object[]` { source, text } | Trivia about the item, each with a source link |
 | `team` | `object` { id, name } | Team side (CT, T or both) |
 | `style` | `object` { id, name, url } | Finish style |
@@ -69,6 +71,7 @@ A real item from the English file, with long arrays and text cut short.
     },
     stattrak: true,
     souvenir: false,
+    genuine: false,
     paint_index: "315",
     rarity: {
       id: "rarity_rare_weapon",
@@ -98,6 +101,6 @@ A real item from the English file, with long arrays and text cut short.
       image_inventory: "econ/default_generated/weapon_cz75a_am_nitrogen_light",
     },
   },
-  // 22,606 more
+  // 22,607 more
 ]
 ```

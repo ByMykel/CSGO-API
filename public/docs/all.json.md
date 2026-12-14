@@ -4,7 +4,7 @@ Every item from every list in a single object, keyed by `id`.
 
 - URL: https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/all.json
 - Other languages: replace `/en/` with another hosted language code
-- Size: 84.1 MB, 51,304 items
+- Size: 84.5 MB, 51,305 items
 - This one is huge. Use the smaller lists unless you need to look up any item by `id`.
 
 ## Schema
@@ -43,6 +43,7 @@ A real item from the English file, with long arrays and text cut short.
     },
     stattrak: true,
     souvenir: false,
+    genuine: false,
     paint_index: "315",
     rarity: {
       id: "rarity_rare_weapon",
@@ -72,6 +73,6 @@ A real item from the English file, with long arrays and text cut short.
       image_inventory: "econ/default_generated/weapon_cz75a_am_nitrogen_light",
     },
   },
-  // 51,303 more ids
+  // 51,304 more ids
 }
 ```

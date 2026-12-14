@@ -40,8 +40,8 @@ Schemas and real examples for each file are in the [docs](https://bymykel.github
 <!-- ENDPOINTS:START -->
 | File | What's inside | Items | Size |
 | --- | --- | ---: | ---: |
-| [`skins.json`](https://bymykel.github.io/CSGO-API/skins.html) | Every weapon, knife and glove skin | 2,246 | 4.9 MB |
-| [`skins_not_grouped.json`](https://bymykel.github.io/CSGO-API/skins-not-grouped.html) | The same skins, with one entry per wear and per StatTrak or Souvenir version | 22,607 | 34.3 MB |
+| [`skins.json`](https://bymykel.github.io/CSGO-API/skins.html) | Every weapon, knife and glove skin | 2,246 | 5.0 MB |
+| [`skins_not_grouped.json`](https://bymykel.github.io/CSGO-API/skins-not-grouped.html) | The same skins, with one entry per wear and per StatTrak or Souvenir version | 22,608 | 34.7 MB |
 | [`stickers.json`](https://bymykel.github.io/CSGO-API/stickers.html) | Every sticker: tournament, team, player autographs and the rest | 11,907 | 18.7 MB |
 | [`sticker_slabs.json`](https://bymykel.github.io/CSGO-API/sticker-slabs.html) | Stickers sealed in a slab that hangs on a weapon like a charm | 11,907 | 17.1 MB |
 | [`keychains.json`](https://bymykel.github.io/CSGO-API/keychains.html) | Charms you can hang on weapons | 78 | 78 KB |
@@ -57,7 +57,7 @@ Schemas and real examples for each file are in the [docs](https://bymykel.github
 | [`highlights.json`](https://bymykel.github.io/CSGO-API/highlights.html) | Souvenir highlight charms | 926 | 1.0 MB |
 | [`pets.json`](https://bymykel.github.io/CSGO-API/pets.html) | Pet chickens, one entry per pet and style | 36 | 20 KB |
 | [`tools.json`](https://bymykel.github.io/CSGO-API/tools.html) | Name tags, the StatTrak swap tool, storage units and other tools | 6 | 3 KB |
-| [`all.json`](https://bymykel.github.io/CSGO-API/all.html) | Every item from every list in a single object, keyed by `id` | 51,304 | 84.1 MB |
+| [`all.json`](https://bymykel.github.io/CSGO-API/all.html) | Every item from every list in a single object, keyed by `id` | 51,305 | 84.5 MB |
 | [`inventory.json`](https://bymykel.github.io/CSGO-API/inventory.html) | A slim lookup table for matching items from a Steam inventory | 28,650 | 11.5 MB |
 <!-- ENDPOINTS:END -->
 
