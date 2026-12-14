@@ -57,6 +57,7 @@ Schemas and real examples for each file are in the [docs](https://bymykel.github
 | [`highlights.json`](https://bymykel.github.io/CSGO-API/highlights.html) | Souvenir highlight charms | 926 | 1.0 MB |
 | [`pets.json`](https://bymykel.github.io/CSGO-API/pets.html) | Pet chickens, one entry per pet and style | 36 | 20 KB |
 | [`tools.json`](https://bymykel.github.io/CSGO-API/tools.html) | Name tags, the StatTrak swap tool, storage units and other tools | 6 | 3 KB |
+| [`trivia.json`](https://bymykel.github.io/CSGO-API/trivia.html) | Items with a story behind them, like why the M4A4 Howl is Contraband | 18 | 13 KB |
 | [`all.json`](https://bymykel.github.io/CSGO-API/all.html) | Every item from every list in a single object, keyed by `id` | 51,305 | 84.5 MB |
 | [`inventory.json`](https://bymykel.github.io/CSGO-API/inventory.html) | A slim lookup table for matching items from a Steam inventory | 28,650 | 11.5 MB |
 <!-- ENDPOINTS:END -->
