@@ -34,6 +34,7 @@ const inputFilePathsTemplate = [
     "./public/api/{lang}/keychains.json",
     "./public/api/{lang}/tools.json",
     "./public/api/{lang}/pets.json",
+    "./public/api/{lang}/highlights.json",
 ];
 
 let existingManifestId = "";
