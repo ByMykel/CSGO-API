@@ -33,7 +33,7 @@ const skins = await res.json();
 - [Patches](https://bymykel.github.io/CSGO-API/patches.json.md): Patches you can put on agents. `patches.json`, 78 KB
 - [Graffiti](https://bymykel.github.io/CSGO-API/graffiti.json.md): Sealed graffiti. The ones that come in several colors get one entry per color. `graffiti.json`, 1.9 MB
 - [Music kits](https://bymykel.github.io/CSGO-API/music_kits.json.md): Music kits, StatTrak versions included. `music_kits.json`, 247 KB
-- [Base weapons](https://bymykel.github.io/CSGO-API/base_weapons.json.md): Weapons, knives and gloves with no skin on them. `base_weapons.json`, 37 KB
+- [Base weapons](https://bymykel.github.io/CSGO-API/base_weapons.json.md): Weapons, knives and gloves with no skin on them. `base_weapons.json`, 42 KB
 - [Highlights](https://bymykel.github.io/CSGO-API/highlights.json.md): Souvenir highlight charms. Each one is a round from a Major match and comes with a video and thumbnail. `highlights.json`, 1.0 MB
 - [Pets](https://bymykel.github.io/CSGO-API/pets.json.md): Pet chickens, one entry per pet and style. Adult chickens have a `style` (their breed color), the egg and the chick don't. `pets.json`, 20 KB
 - [Tools](https://bymykel.github.io/CSGO-API/tools.json.md): Name tags, the StatTrak swap tool, storage units and other tools. `tools.json`, 3 KB
