@@ -1,7 +1,7 @@
 import { saveDataJson } from "../utils/saveDataJson.js";
 import { $t, languageData } from "./translations.js";
 import { getImageUrl } from "../constants.js";
-import { weaponIDMapping, getCategory } from "../utils/index.js";
+import { weaponIDMapping, getCategory, getRarityColor } from "../utils/index.js";
 import { state } from "./main.js";
 
 export const getBaseWeapons = () => {
@@ -18,6 +18,7 @@ export const getBaseWeapons = () => {
                 id: getCategory("ct_gloves"),
                 name: $t(getCategory("ct_gloves")),
             },
+            rarity: null,
             image:
                 cdnImages["econ/weapons/base_weapons/ct_gloves"] ??
                 getImageUrl(`econ/weapons/base_weapons/ct_gloves`),
@@ -31,6 +32,7 @@ export const getBaseWeapons = () => {
                 id: getCategory("t_gloves"),
                 name: $t(getCategory("t_gloves")),
             },
+            rarity: null,
             image:
                 cdnImages["econ/weapons/base_weapons/t_gloves"] ??
                 getImageUrl(`econ/weapons/base_weapons/t_gloves`),
@@ -44,6 +46,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("studded_brokenfang_gloves"),
                 name: $t(getCategory("studded_brokenfang_gloves")),
             },
+            rarity: {
+                id: "rarity_ancient",
+                name: $t("rarity_ancient"),
+                color: getRarityColor("rarity_ancient"),
+            },
             image: null,
         },
         {
@@ -54,6 +61,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("studded_bloodhound_gloves"),
                 name: $t(getCategory("studded_bloodhound_gloves")),
+            },
+            rarity: {
+                id: "rarity_ancient",
+                name: $t("rarity_ancient"),
+                color: getRarityColor("rarity_ancient"),
             },
             image: null,
         },
@@ -66,6 +78,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("sporty_gloves"),
                 name: $t(getCategory("sporty_gloves")),
             },
+            rarity: {
+                id: "rarity_ancient",
+                name: $t("rarity_ancient"),
+                color: getRarityColor("rarity_ancient"),
+            },
             image: null,
         },
         {
@@ -76,6 +93,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("slick_gloves"),
                 name: $t(getCategory("slick_gloves")),
+            },
+            rarity: {
+                id: "rarity_ancient",
+                name: $t("rarity_ancient"),
+                color: getRarityColor("rarity_ancient"),
             },
             image: null,
         },
@@ -88,6 +110,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("leather_handwraps"),
                 name: $t(getCategory("leather_handwraps")),
             },
+            rarity: {
+                id: "rarity_ancient",
+                name: $t("rarity_ancient"),
+                color: getRarityColor("rarity_ancient"),
+            },
             image: null,
         },
         {
@@ -98,6 +125,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("motorcycle_gloves"),
                 name: $t(getCategory("motorcycle_gloves")),
+            },
+            rarity: {
+                id: "rarity_ancient",
+                name: $t("rarity_ancient"),
+                color: getRarityColor("rarity_ancient"),
             },
             image: null,
         },
@@ -110,6 +142,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("specialist_gloves"),
                 name: $t(getCategory("specialist_gloves")),
             },
+            rarity: {
+                id: "rarity_ancient",
+                name: $t("rarity_ancient"),
+                color: getRarityColor("rarity_ancient"),
+            },
             image: null,
         },
         {
@@ -121,6 +158,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("studded_hydra_gloves"),
                 name: $t(getCategory("studded_hydra_gloves")),
             },
+            rarity: {
+                id: "rarity_ancient",
+                name: $t("rarity_ancient"),
+                color: getRarityColor("rarity_ancient"),
+            },
             image: null,
         },
         {
@@ -131,6 +173,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_ak47"),
                 name: $t(getCategory("weapon_ak47")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_ak47"] ??
@@ -145,6 +192,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_aug"),
                 name: $t(getCategory("weapon_aug")),
             },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_aug"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_aug`),
@@ -157,6 +209,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_awp"),
                 name: $t(getCategory("weapon_awp")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_awp"] ??
@@ -171,6 +228,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_bayonet"),
                 name: $t(getCategory("weapon_bayonet")),
             },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_bayonet"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_bayonet`),
@@ -183,6 +245,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_bizon"),
                 name: $t(getCategory("weapon_bizon")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_bizon"] ??
@@ -197,6 +264,7 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_c4"),
                 name: $t(getCategory("weapon_c4")),
             },
+            rarity: null,
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_c4"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_c4`),
@@ -209,6 +277,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_cz75a"),
                 name: $t(getCategory("weapon_cz75a")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_cz75a"] ??
@@ -223,6 +296,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_deagle"),
                 name: $t(getCategory("weapon_deagle")),
             },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_deagle"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_deagle`),
@@ -236,6 +314,7 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_decoy"),
                 name: $t(getCategory("weapon_decoy")),
             },
+            rarity: null,
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_decoy"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_decoy`),
@@ -248,6 +327,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_elite"),
                 name: $t(getCategory("weapon_elite")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_elite"] ??
@@ -262,6 +346,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_famas"),
                 name: $t(getCategory("weapon_famas")),
             },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_famas"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_famas`),
@@ -274,6 +363,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_fiveseven"),
                 name: $t(getCategory("weapon_fiveseven")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_fiveseven"] ??
@@ -288,6 +382,7 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_flashbang"),
                 name: $t(getCategory("weapon_flashbang")),
             },
+            rarity: null,
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_flashbang"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_flashbang`),
@@ -300,6 +395,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_g3sg1"),
                 name: $t(getCategory("weapon_g3sg1")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_g3sg1"] ??
@@ -314,6 +414,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_galilar"),
                 name: $t(getCategory("weapon_galilar")),
             },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_galilar"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_galilar`),
@@ -326,6 +431,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_glock"),
                 name: $t(getCategory("weapon_glock")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_glock"] ??
@@ -340,6 +450,7 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_healthshot"),
                 name: $t(getCategory("weapon_healthshot")),
             },
+            rarity: null,
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_healthshot"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_healthshot`),
@@ -353,6 +464,7 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_hegrenade"),
                 name: $t(getCategory("weapon_hegrenade")),
             },
+            rarity: null,
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_hegrenade"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_hegrenade`),
@@ -365,6 +477,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_hkp2000"),
                 name: $t(getCategory("weapon_hkp2000")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_hkp2000"] ??
@@ -379,6 +496,7 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_incgrenade"),
                 name: $t(getCategory("weapon_incgrenade")),
             },
+            rarity: null,
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_incgrenade"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_incgrenade`),
@@ -391,6 +509,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_knife_butterfly"),
                 name: $t(getCategory("weapon_knife_butterfly")),
+            },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_butterfly"] ??
@@ -405,6 +528,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_knife_canis"),
                 name: $t(getCategory("weapon_knife_canis")),
             },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_canis"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_knife_canis`),
@@ -417,6 +545,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_knife_cord"),
                 name: $t(getCategory("weapon_knife_cord")),
+            },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_cord"] ??
@@ -431,6 +564,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_knife_css"),
                 name: $t(getCategory("weapon_knife_css")),
             },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_css"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_knife_css`),
@@ -443,6 +581,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_knife_falchion"),
                 name: $t(getCategory("weapon_knife_falchion")),
+            },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_falchion"] ??
@@ -457,6 +600,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_knife_flip"),
                 name: $t(getCategory("weapon_knife_flip")),
             },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_flip"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_knife_flip`),
@@ -469,6 +617,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_knife_gut"),
                 name: $t(getCategory("weapon_knife_gut")),
+            },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_gut"] ??
@@ -483,6 +636,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_knife_gypsy_jackknife"),
                 name: $t(getCategory("weapon_knife_gypsy_jackknife")),
             },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_gypsy_jackknife"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_knife_gypsy_jackknife`),
@@ -495,6 +653,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_knife_karambit"),
                 name: $t(getCategory("weapon_knife_karambit")),
+            },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_karambit"] ??
@@ -509,6 +672,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_knife_kukri"),
                 name: $t(getCategory("weapon_knife_kukri")),
             },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_kukri"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_knife_kukri`),
@@ -521,6 +689,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_knife_m9_bayonet"),
                 name: $t(getCategory("weapon_knife_m9_bayonet")),
+            },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_m9_bayonet"] ??
@@ -535,6 +708,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_knife_outdoor"),
                 name: $t(getCategory("weapon_knife_outdoor")),
             },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_outdoor"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_knife_outdoor`),
@@ -548,6 +726,7 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_knife"),
                 name: $t(getCategory("weapon_knife")),
             },
+            rarity: null,
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_knife`),
@@ -560,6 +739,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_knife_push"),
                 name: $t(getCategory("weapon_knife_push")),
+            },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_push"] ??
@@ -574,6 +758,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_knife_skeleton"),
                 name: $t(getCategory("weapon_knife_skeleton")),
             },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_skeleton"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_knife_skeleton`),
@@ -586,6 +775,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_knife_stiletto"),
                 name: $t(getCategory("weapon_knife_stiletto")),
+            },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_stiletto"] ??
@@ -600,6 +794,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_knife_survival_bowie"),
                 name: $t(getCategory("weapon_knife_survival_bowie")),
             },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_survival_bowie"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_knife_survival_bowie`),
@@ -613,6 +812,7 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_knife_t"),
                 name: $t(getCategory("weapon_knife_t")),
             },
+            rarity: null,
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_t"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_knife_t`),
@@ -625,6 +825,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_knife_tactical"),
                 name: $t(getCategory("weapon_knife_tactical")),
+            },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_tactical"] ??
@@ -639,6 +844,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_knife_ursus"),
                 name: $t(getCategory("weapon_knife_ursus")),
             },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_ursus"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_knife_ursus`),
@@ -651,6 +861,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_knife_widowmaker"),
                 name: $t(getCategory("weapon_knife_widowmaker")),
+            },
+            rarity: {
+                id: "rarity_ancient_weapon",
+                name: $t("rarity_ancient_weapon"),
+                color: getRarityColor("rarity_ancient_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_knife_widowmaker"] ??
@@ -665,6 +880,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_m249"),
                 name: $t(getCategory("weapon_m249")),
             },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_m249"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_m249`),
@@ -677,6 +897,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_m4a1"),
                 name: $t(getCategory("weapon_m4a1")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_m4a1"] ??
@@ -691,6 +916,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_m4a1_silencer"),
                 name: $t(getCategory("weapon_m4a1_silencer")),
             },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_m4a1_silencer"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_m4a1_silencer`),
@@ -703,6 +933,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_mac10"),
                 name: $t(getCategory("weapon_mac10")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_mac10"] ??
@@ -717,6 +952,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_mag7"),
                 name: $t(getCategory("weapon_mag7")),
             },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_mag7"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_mag7`),
@@ -730,6 +970,7 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_molotov"),
                 name: $t(getCategory("weapon_molotov")),
             },
+            rarity: null,
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_molotov"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_molotov`),
@@ -742,6 +983,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_mp5sd"),
                 name: $t(getCategory("weapon_mp5sd")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_mp5sd"] ??
@@ -756,6 +1002,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_mp7"),
                 name: $t(getCategory("weapon_mp7")),
             },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_mp7"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_mp7`),
@@ -768,6 +1019,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_mp9"),
                 name: $t(getCategory("weapon_mp9")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_mp9"] ??
@@ -782,6 +1038,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_negev"),
                 name: $t(getCategory("weapon_negev")),
             },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_negev"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_negev`),
@@ -794,6 +1055,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_nova"),
                 name: $t(getCategory("weapon_nova")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_nova"] ??
@@ -808,6 +1074,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_p250"),
                 name: $t(getCategory("weapon_p250")),
             },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_p250"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_p250`),
@@ -820,6 +1091,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_p90"),
                 name: $t(getCategory("weapon_p90")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_p90"] ??
@@ -834,6 +1110,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_revolver"),
                 name: $t(getCategory("weapon_revolver")),
             },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_revolver"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_revolver`),
@@ -846,6 +1127,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_sawedoff"),
                 name: $t(getCategory("weapon_sawedoff")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_sawedoff"] ??
@@ -860,6 +1146,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_scar20"),
                 name: $t(getCategory("weapon_scar20")),
             },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_scar20"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_scar20`),
@@ -872,6 +1163,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_sg556"),
                 name: $t(getCategory("weapon_sg556")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_sg556"] ??
@@ -886,6 +1182,7 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_smokegrenade"),
                 name: $t(getCategory("weapon_smokegrenade")),
             },
+            rarity: null,
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_smokegrenade"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_smokegrenade`),
@@ -898,6 +1195,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_ssg08"),
                 name: $t(getCategory("weapon_ssg08")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_ssg08"] ??
@@ -912,6 +1214,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_taser"),
                 name: $t(getCategory("weapon_taser")),
             },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_taser"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_taser`),
@@ -924,6 +1231,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_tec9"),
                 name: $t(getCategory("weapon_tec9")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_tec9"] ??
@@ -938,6 +1250,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_ump45"),
                 name: $t(getCategory("weapon_ump45")),
             },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_ump45"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_ump45`),
@@ -951,6 +1268,11 @@ export const getBaseWeapons = () => {
                 id: getCategory("weapon_usp_silencer"),
                 name: $t(getCategory("weapon_usp_silencer")),
             },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
+            },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_usp_silencer"] ??
                 getImageUrl(`econ/weapons/base_weapons/weapon_usp_silencer`),
@@ -963,6 +1285,11 @@ export const getBaseWeapons = () => {
             category: {
                 id: getCategory("weapon_xm1014"),
                 name: $t(getCategory("weapon_xm1014")),
+            },
+            rarity: {
+                id: "rarity_default_weapon",
+                name: $t("rarity_default_weapon"),
+                color: getRarityColor("rarity_default_weapon"),
             },
             image:
                 cdnImages["econ/weapons/base_weapons/weapon_xm1014"] ??

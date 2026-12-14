@@ -18,6 +18,7 @@ const formatInventoryData = ({
     stickerSlabs,
     tools,
     pets,
+    baseWeapons,
 }) => {
     const items = {};
 
@@ -176,6 +177,17 @@ const formatInventoryData = ({
         };
     });
 
+    baseWeapons.forEach(weapon => {
+        if (weapon.rarity?.id !== "rarity_default_weapon") return;
+        if (!items["base_weapons"]) items["base_weapons"] = {};
+        items["base_weapons"][weapon.def_index] = {
+            name: weapon.name,
+            rarity: weapon.rarity,
+            marketable: false,
+            image: weapon.image,
+        };
+    });
+
     return items;
 };
 
@@ -205,6 +217,7 @@ export const getInventory = async () => {
     const stickerSlabsFilePath = path.join(process.cwd(), `./public/api/${folder}/sticker_slabs.json`);
     const toolsFilePath = path.join(process.cwd(), `./public/api/${folder}/tools.json`);
     const petsFilePath = path.join(process.cwd(), `./public/api/${folder}/pets.json`);
+    const baseWeaponsFilePath = path.join(process.cwd(), `./public/api/${folder}/base_weapons.json`);
 
     try {
         const skins = await waitForFile(skinsFilePath);
@@ -221,6 +234,7 @@ export const getInventory = async () => {
         const stickerSlabs = await waitForFile(stickerSlabsFilePath);
         const tools = await waitForFile(toolsFilePath);
         const pets = await waitForFile(petsFilePath);
+        const baseWeapons = await waitForFile(baseWeaponsFilePath);
         const inventory = formatInventoryData({
             skins,
             crates,
@@ -236,6 +250,7 @@ export const getInventory = async () => {
             stickerSlabs,
             tools,
             pets,
+            baseWeapons,
         });
         saveDataJson(`./public/api/${folder}/inventory.json`, inventory);
     } catch (error) {

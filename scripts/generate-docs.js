@@ -166,6 +166,7 @@ const endpoints = [
         notes: [
             "`skins` is keyed by `weapon_id`, then `paint_index`.",
             "`pets` is keyed by `<pet_id>_<style>`, or `<pet_id>` for pets without styles.",
+            "`base_weapons` only has stock guns and the Zeus x27, for weapons without a `paint_index`.",
             "Every other category is keyed by `def_index`.",
         ],
     },

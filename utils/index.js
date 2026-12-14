@@ -498,6 +498,7 @@ export const getRarityColor = id => {
     id = id?.toLowerCase() ?? "";
 
     switch (id) {
+        case "rarity_default_weapon":
         case "rarity_default":
             return "#ded6cc";
         case "rarity_legendary_character":
