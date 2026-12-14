@@ -158,7 +158,7 @@ const formatInventoryData = ({
 
     tools.forEach(tool => {
         if (!items["tools"]) items["tools"] = {};
-        items["tools"][tool.id.replace("tool-", "")] = {
+        items["tools"][tool.def_index] = {
             name: tool.name,
             rarity: tool.rarity ?? null,
             marketable: !!tool.market_hash_name,
