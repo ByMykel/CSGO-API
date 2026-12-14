@@ -27,7 +27,6 @@ jobs:
     env:
       LANGUAGES: ${{ github.event.inputs.languages || vars.LANGUAGES }}
       FORCE_FLAG: ${{ github.event.inputs.force == 'true' && '--force' || '' }}
-      GITHUB_TOKEN: ${{ github.token }}
 
     steps:
       - uses: actions/checkout@v7
@@ -42,6 +41,8 @@ jobs:
       - name: Update data
         id: update-data
         run: node update.js $FORCE_FLAG ${LANGUAGES:+--languages "$LANGUAGES"}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Read manifestIdUpdate.txt
         id: manifestIdUpdate
@@ -53,6 +54,8 @@ jobs:
       - name: Group data
         id: group-data
         run: node group.js $FORCE_FLAG ${LANGUAGES:+--languages "$LANGUAGES"}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       
       - name: Read manifestIdGroup.txt
         id: manifestIdGroup
@@ -62,6 +65,8 @@ jobs:
       
       - name: Generate docs
         run: npm run generate-docs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Build commit message
         id: commit-message
