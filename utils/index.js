@@ -412,6 +412,12 @@ export const isExclusive = name => {
     return ["halo_01", "hlalyx_01", "hades_01"].includes(name);
 };
 
+// The X-Ray Scanner in France gave everyone a P250 | X-Ray that can't be traded or sold. Valve later
+// marked those copies as Genuine. Nothing in items_game links the quality to the skin.
+export const isGenuineSkin = (weapon, pattern) => {
+    return weapon === "weapon_p250" && pattern === "cu_xray_p250";
+};
+
 export const skinMarketHashName = ({
     itemName,
     pattern,

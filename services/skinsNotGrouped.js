@@ -10,6 +10,7 @@ import {
     formatIconPath,
     getFinishStyleLink,
     weaponIDMapping,
+    isGenuineSkin,
 } from "../utils/index.js";
 import { saveDataJson } from "../utils/saveDataJson.js";
 import specialNotes from "../utils/specialNotes.json" with { type: "json" };
@@ -74,6 +75,12 @@ const getVanillaDescription = (desc, isStatTrak) => {
     return `${stattrakText}${desc}`;
 };
 
+const idSuffixes = {
+    skin_stattrak: "_st",
+    skin_souvenir: "_so",
+    skin_genuine: "_ge",
+};
+
 const parseItem = (item, items) => {
     const { rarities, paintKits, stattTrakSkins, cdnImages } = state;
     const [weapon, pattern] = getSkinInfo(item.icon_path);
@@ -118,7 +125,13 @@ const parseItem = (item, items) => {
         types.push("skin_souvenir");
     }
 
+    if (isGenuineSkin(weapon, pattern)) {
+        types.push("skin_genuine");
+    }
+
     const wears = getWears(paintKits[pattern]?.wear_remap_min, paintKits[pattern]?.wear_remap_max);
+    // Genuine skins were only given out in Factory New
+    const getTypeWears = type => (type === "skin_genuine" ? wears.slice(0, 1) : wears);
 
     const team =
         !items[weapon].used_by_classes || Object.keys(items[weapon].used_by_classes).length === 2
@@ -126,10 +139,8 @@ const parseItem = (item, items) => {
             : Object.keys(items[weapon].used_by_classes)[0];
 
     return types.map(type =>
-        wears.map((wear, index) => ({
-            id: `skin-${item.object_id}_${index}${
-                type === "skin_stattrak" ? "_st" : type === "skin_souvenir" ? "_so" : ""
-            }`,
+        getTypeWears(type).map((wear, index) => ({
+            id: `skin-${item.object_id}_${index}${idSuffixes[type] ?? ""}`,
             skin_id: `skin-${item.object_id}`,
             name: isNotWeapon(weapon)
                 ? $tc(
@@ -141,6 +152,7 @@ const parseItem = (item, items) => {
                       }
                   )
                 : $tc(type, {
+                      genuine: $t("genuine"),
                       item_name: translatedName,
                       pattern: $t(paintKits[pattern]?.description_tag),
                       wear: $t(wear),
@@ -169,6 +181,7 @@ const parseItem = (item, items) => {
             },
             stattrak: type === "skin_stattrak",
             souvenir: type === "skin_souvenir",
+            genuine: type === "skin_genuine",
             paint_index: paintKits[pattern]?.paint_index,
             rarity: {
                 id: rarity,
@@ -187,17 +200,21 @@ const parseItem = (item, items) => {
             //         ...i,
             //         name: $t(i.name),
             //     })) ?? [],
-            market_hash_name: skinMarketHashName({
-                itemName: !isNotWeapon(weapon)
-                    ? $t(items[weapon].item_name_prefab, true)
-                    : $t(items[weapon].item_name, true),
-                pattern: $t(paintKits[pattern]?.description_tag, true),
-                wear: $t(wear, true),
-                isStatTrak: type === "skin_stattrak",
-                isSouvenir: type === "skin_souvenir",
-                isWeapon: !isNotWeapon(weapon),
-                isVanilla: false,
-            }),
+            // Genuine skins can't be sold on the market
+            market_hash_name:
+                type === "skin_genuine"
+                    ? null
+                    : skinMarketHashName({
+                          itemName: !isNotWeapon(weapon)
+                              ? $t(items[weapon].item_name_prefab, true)
+                              : $t(items[weapon].item_name, true),
+                          pattern: $t(paintKits[pattern]?.description_tag, true),
+                          wear: $t(wear, true),
+                          isStatTrak: type === "skin_stattrak",
+                          isSouvenir: type === "skin_souvenir",
+                          isWeapon: !isNotWeapon(weapon),
+                          isVanilla: false,
+                      }),
             special_notes: specialNotes?.[`skin-${item.object_id}`],
             team: {
                 id: team,

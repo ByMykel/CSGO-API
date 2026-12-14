@@ -6,6 +6,7 @@ import {
     getWears,
     getDopplerPhase,
     getRarityColor,
+    isGenuineSkin,
     weaponIDMapping,
 } from "../utils/index.js";
 import { saveDataJson } from "../utils/saveDataJson.js";
@@ -132,6 +133,7 @@ const parseItem = (item, items) => {
         // The Souvenir-O-Matic (IEM Cologne 2026 Major) lets any normal weapon skin become a
         // Souvenir, so every gun qualifies. Knives and gloves stay out, as isNotWeapon covers both.
         souvenir: !isNotWeapon(weapon),
+        genuine: isGenuineSkin(weapon, pattern),
         paint_index: paintKits[pattern]?.paint_index,
         wears: getWears(paintKits[pattern]?.wear_remap_min, paintKits[pattern]?.wear_remap_max).map(
             wearKey => ({ id: wearKey, name: $t(wearKey) })

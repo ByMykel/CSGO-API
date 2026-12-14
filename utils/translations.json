@@ -9,6 +9,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "{item_name} (StatTrak™) | {pattern} ({wear})",
         "skin_souvenir": "{item_name} (Lembrança) | {pattern} ({wear})",
+        "skin_genuine": "{item_name} {genuine} | {pattern} ({wear})",
         "highlight_charm": "{charm_name} (Lembrança) | {keychain_name} | {highlight_name}"
     },
     "bg": {
@@ -21,6 +22,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "StatTrak™ {item_name} | {pattern} ({wear})",
         "skin_souvenir": "Сувенир {item_name} | {pattern} ({wear})",
+        "skin_genuine": "{genuine} {item_name} | {pattern} ({wear})",
         "highlight_charm": "Сувенир {charm_name} | {keychain_name} | {highlight_name}"
     },
     "cs": {
@@ -33,6 +35,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "{item_name} (StatTrak™) | {pattern} ({wear})",
         "skin_souvenir": "{item_name} (Suvenýr) | {pattern} ({wear})",
+        "skin_genuine": "{item_name} ({genuine}) | {pattern} ({wear})",
         "highlight_charm": "{charm_name} (Suvenýr) | {keychain_name} | {highlight_name}"
     },
     "da": {
@@ -45,6 +48,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "{item_name} (StatTrak™) | {pattern} ({wear})",
         "skin_souvenir": "{item_name} (Souvenir) | {pattern} ({wear})",
+        "skin_genuine": "{item_name} ({genuine}) | {pattern} ({wear})",
         "highlight_charm": "{charm_name} (Souvenir) | {keychain_name} | {highlight_name}"
     },
     "nl": {
@@ -57,6 +61,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "StatTrak™ {item_name} | {pattern} ({wear})",
         "skin_souvenir": "Souvenir {item_name} | {pattern} ({wear})",
+        "skin_genuine": "{genuine} {item_name} | {pattern} ({wear})",
         "highlight_charm": "Souvenir {charm_name} | {keychain_name} | {highlight_name}"
     },
     "en": {
@@ -69,6 +74,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "StatTrak™ {item_name} | {pattern} ({wear})",
         "skin_souvenir": "Souvenir {item_name} | {pattern} ({wear})",
+        "skin_genuine": "{genuine} {item_name} | {pattern} ({wear})",
         "highlight_charm": "Souvenir {charm_name} | {keychain_name} | {highlight_name}"
     },
     "fi": {
@@ -81,6 +87,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "StatTrak™ {item_name} | {pattern} ({wear})",
         "skin_souvenir": "Matkamuisto {item_name} | {pattern} ({wear})",
+        "skin_genuine": "{genuine} {item_name} | {pattern} ({wear})",
         "highlight_charm": "Matkamuisto {charm_name} | {keychain_name} | {highlight_name}"
     },
     "fr": {
@@ -93,6 +100,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "{item_name} (StatTrak™) | {pattern} ({wear})",
         "skin_souvenir": "{item_name} (Souvenir) | {pattern} ({wear})",
+        "skin_genuine": "{item_name} ({genuine}) | {pattern} ({wear})",
         "highlight_charm": "{charm_name} (Souvenir) | {keychain_name} | {highlight_name}"
     },
     "de": {
@@ -105,6 +113,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "{item_name} (StatTrak™) | {pattern} ({wear})",
         "skin_souvenir": "{item_name} (Souvenir) | {pattern} ({wear})",
+        "skin_genuine": "{item_name} ({genuine}) | {pattern} ({wear})",
         "highlight_charm": "{charm_name} (Souvenir) | {keychain_name} | {highlight_name}"
     },
     "el": {
@@ -117,6 +126,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "StatTrak™ {item_name} | {pattern} ({wear})",
         "skin_souvenir": "Σουβενίρ {item_name} | {pattern} ({wear})",
+        "skin_genuine": "{genuine} {item_name} | {pattern} ({wear})",
         "highlight_charm": "Σουβενίρ {charm_name} | {keychain_name} | {highlight_name}"
     },
     "hu": {
@@ -129,6 +139,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "{item_name} (StatTrak™) | {pattern} ({wear})",
         "skin_souvenir": "{item_name} (Emléktárgy) | {pattern} ({wear})",
+        "skin_genuine": "{item_name} ({genuine}) | {pattern} ({wear})",
         "highlight_charm": "{charm_name} (Emléktárgy) | {keychain_name} | {highlight_name}"
     },
     "it": {
@@ -141,6 +152,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "{item_name} StatTrak™ | {pattern} ({wear})",
         "skin_souvenir": "{item_name} (Souvenir) | {pattern} ({wear})",
+        "skin_genuine": "{item_name} {genuine} | {pattern} ({wear})",
         "highlight_charm": "{charm_name} (Souvenir) | {keychain_name} | {highlight_name}"
     },
     "ja": {
@@ -153,6 +165,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "StatTrak™ {item_name} | {pattern} ({wear})",
         "skin_souvenir": "記念品 {item_name} | {pattern} ({wear})",
+        "skin_genuine": "{genuine} {item_name} | {pattern} ({wear})",
         "highlight_charm": "記念品 {charm_name} | {keychain_name} | {highlight_name}"
     },
     "ko": {
@@ -165,6 +178,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "StatTrak™ {item_name} | {pattern} ({wear})",
         "skin_souvenir": "기념품 {item_name} | {pattern} ({wear})",
+        "skin_genuine": "{genuine} {item_name} | {pattern} ({wear})",
         "highlight_charm": "기념품 {charm_name} | {keychain_name} | {highlight_name}"
     },
     "es-MX": {
@@ -177,6 +191,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "{item_name} StatTrak™ | {pattern} ({wear})",
         "skin_souvenir": "{item_name} Recuerdo | {pattern} ({wear})",
+        "skin_genuine": "{item_name} {genuine} | {pattern} ({wear})",
         "highlight_charm": "{charm_name} Recuerdo | {keychain_name} | {highlight_name}"
     },
     "no": {
@@ -189,6 +204,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "{item_name} (StatTrak™) | {pattern} ({wear})",
         "skin_souvenir": "{item_name} (Suvenir) | {pattern} ({wear})",
+        "skin_genuine": "{item_name} ({genuine}) | {pattern} ({wear})",
         "highlight_charm": "{charm_name} (Suvenir) | {keychain_name} | {highlight_name}"
     },
     "pl": {
@@ -201,6 +217,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "{item_name} (StatTrak™) | {pattern} ({wear})",
         "skin_souvenir": "{item_name} (pamiątka) | {pattern} ({wear})",
+        "skin_genuine": "{item_name} ({genuine}) | {pattern} ({wear})",
         "highlight_charm": "{charm_name} (pamiątka) | {keychain_name} | {highlight_name}"
     },
     "pt-PT": {
@@ -213,6 +230,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "{item_name} (StatTrak™) | {pattern} ({wear})",
         "skin_souvenir": "{item_name} (Lembrança) | {pattern} ({wear})",
+        "skin_genuine": "{item_name} {genuine} | {pattern} ({wear})",
         "highlight_charm": "{charm_name} (Lembrança) | {keychain_name} | {highlight_name}"
     },
     "ro": {
@@ -225,6 +243,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "{item_name} (StatTrak™) | {pattern} ({wear})",
         "skin_souvenir": "{item_name} (Suvenir) | {pattern} ({wear})",
+        "skin_genuine": "{item_name} ({genuine}) | {pattern} ({wear})",
         "highlight_charm": "{charm_name} (Suvenir) | {keychain_name} | {highlight_name}"
     },
     "ru": {
@@ -237,6 +256,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "StatTrak™ {item_name} | {pattern} ({wear})",
         "skin_souvenir": "Сувенирный {item_name} | {pattern} ({wear})",
+        "skin_genuine": "{genuine} {item_name} | {pattern} ({wear})",
         "highlight_charm": "Сувенирный {charm_name} | {keychain_name} | {highlight_name}"
     },
     "zh-CN": {
@@ -249,6 +269,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "{item_name}（StatTrak™） | {pattern} ({wear})",
         "skin_souvenir": "{item_name}（纪念品） | {pattern} ({wear})",
+        "skin_genuine": "{item_name}（{genuine}） | {pattern} ({wear})",
         "highlight_charm": "{charm_name}（纪念品） | {keychain_name} | {highlight_name}"
     },
     "es-ES": {
@@ -261,6 +282,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "{item_name} StatTrak™ | {pattern} ({wear})",
         "skin_souvenir": "{item_name} Recuerdo | {pattern} ({wear})",
+        "skin_genuine": "{item_name} {genuine} | {pattern} ({wear})",
         "highlight_charm": "{charm_name} Recuerdo | {keychain_name} | {highlight_name}"
     },
     "sv": {
@@ -273,6 +295,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "StatTrak™ {item_name} | {pattern} ({wear})",
         "skin_souvenir": "Souvenir {item_name} | {pattern} ({wear})",
+        "skin_genuine": "{genuine} {item_name} | {pattern} ({wear})",
         "highlight_charm": "Souvenir {charm_name} | {keychain_name} | {highlight_name}"
     },
     "zh-TW": {
@@ -285,6 +308,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "StatTrak™ {item_name} | {pattern} ({wear})",
         "skin_souvenir": "紀念品 {item_name} | {pattern} ({wear})",
+        "skin_genuine": "{genuine} {item_name} | {pattern} ({wear})",
         "highlight_charm": "紀念品 {charm_name} | {keychain_name} | {highlight_name}"
     },
     "th": {
@@ -297,6 +321,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "{item_name} (StatTrak™) | {pattern} ({wear})",
         "skin_souvenir": "{item_name} (Souvenir) | {pattern} ({wear})",
+        "skin_genuine": "{item_name} ({genuine}) | {pattern} ({wear})",
         "highlight_charm": "{charm_name} (Souvenir) | {keychain_name} | {highlight_name}"
     },
     "tr": {
@@ -309,6 +334,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "StatTrak™ {item_name} | {pattern} ({wear})",
         "skin_souvenir": "Hatıra {item_name} | {pattern} ({wear})",
+        "skin_genuine": "{genuine} {item_name} | {pattern} ({wear})",
         "highlight_charm": "Hatıra {charm_name} | {keychain_name} | {highlight_name}"
     },
     "uk": {
@@ -321,6 +347,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "{item_name} (StatTrak™) | {pattern} ({wear})",
         "skin_souvenir": "{item_name} (Сувенір) | {pattern} ({wear})",
+        "skin_genuine": "{item_name} ({genuine}) | {pattern} ({wear})",
         "highlight_charm": "{charm_name} (Сувенір) | {keychain_name} | {highlight_name}"
     },
     "vi": {
@@ -333,6 +360,7 @@
         "skin": "{item_name} | {pattern} ({wear})",
         "skin_stattrak": "{item_name} (StatTrak™) | {pattern} ({wear})",
         "skin_souvenir": "{item_name} (Lưu niệm) | {pattern} ({wear})",
+        "skin_genuine": "{item_name} ({genuine}) | {pattern} ({wear})",
         "highlight_charm": "{charm_name} (Lưu niệm) | {keychain_name} | {highlight_name}"
     }
 }

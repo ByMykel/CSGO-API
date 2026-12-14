@@ -36,6 +36,7 @@ const endpoints = [
         notes: [
             "`skin_id` points to the skin in `skins.json`.",
             "`market_hash_name` is the exact name used on the Steam Community Market.",
+            "The Genuine P250 | X-Ray can't be sold, so its `market_hash_name` is `null`.",
         ],
     },
     {
