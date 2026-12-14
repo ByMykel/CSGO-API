@@ -27,6 +27,7 @@ jobs:
     env:
       LANGUAGES: ${{ github.event.inputs.languages || vars.LANGUAGES }}
       FORCE_FLAG: ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+      GITHUB_TOKEN: ${{ github.token }}
 
     steps:
       - uses: actions/checkout@v7
@@ -61,8 +62,6 @@ jobs:
       
       - name: Generate docs
         run: npm run generate-docs
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Build commit message
         id: commit-message
