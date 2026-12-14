@@ -99,7 +99,7 @@ A real item from the English file, with long arrays and text cut short.
     ],
     special_notes: [
       {
-        source: "https://counterstrike.fandom.com/wiki/X-Ray_Collection#Overview",
+        source: "https://counterstrike.fandom.com/wiki/X-Ray_Collection#Overview:~:text=The%20P250%20%2D%20X%2DRay%20is%20the%20only%20weapon%20finish%20where%20it%20is%20possib…",
         text: "The first ones were only given to players using the X-Ray Scanner in France. They were always Factory New and couldn't be traded or sold. When the 'X-Ray P250 P…",
       },
     ],
