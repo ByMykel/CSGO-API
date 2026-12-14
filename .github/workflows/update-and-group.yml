@@ -59,6 +59,11 @@ jobs:
         with:
           path: ./manifestIdGroup.txt
       
+      - name: Generate docs
+        run: npm run generate-docs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
       - name: Build commit message
         id: commit-message
         run: node scripts/commit-message.js
@@ -69,6 +74,12 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: ${{ steps.commit-message.outputs.message }}
+
+      - name: Deploy docs
+        if: steps.commit.outputs.changes_detected == 'true'
+        run: gh workflow run deploy.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Update counter-strike-items
         if: steps.commit.outputs.changes_detected == 'true'
