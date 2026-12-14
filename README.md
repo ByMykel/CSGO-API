@@ -48,7 +48,7 @@ Schemas and real examples for each file are in the [docs](https://bymykel.github
 | [`collections.json`](https://bymykel.github.io/CSGO-API/collections.html) | Skin collections and the items in each one | 110 | 1.2 MB |
 | [`crates.json`](https://bymykel.github.io/CSGO-API/crates.html) | Cases, souvenir packages, capsules (sticker, autograph, patch, pin), graffiti boxes and music kit boxes | 485 | 7.8 MB |
 | [`keys.json`](https://bymykel.github.io/CSGO-API/keys.html) | Case keys and which cases they open | 39 | 33 KB |
-| [`collectibles.json`](https://bymykel.github.io/CSGO-API/collectibles.html) | Coins, pins, service medals, trophies, operation passes and souvenir tokens | 677 | 480 KB |
+| [`collectibles.json`](https://bymykel.github.io/CSGO-API/collectibles.html) | Coins, pins, service medals, trophies, operation passes and souvenir tokens | 677 | 481 KB |
 | [`agents.json`](https://bymykel.github.io/CSGO-API/agents.html) | Agents (player models) for both sides | 63 | 86 KB |
 | [`patches.json`](https://bymykel.github.io/CSGO-API/patches.html) | Patches you can put on agents | 112 | 78 KB |
 | [`graffiti.json`](https://bymykel.github.io/CSGO-API/graffiti.html) | Sealed graffiti | 2,144 | 1.9 MB |
