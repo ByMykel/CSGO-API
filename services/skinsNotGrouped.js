@@ -13,7 +13,7 @@ import {
     isGenuineSkin,
 } from "../utils/index.js";
 import { saveDataJson } from "../utils/saveDataJson.js";
-import specialNotes from "../utils/specialNotes.json" with { type: "json" };
+import { getSpecialNotes } from "../utils/specialNotes.js";
 import { $t, $tc, $tTag, languageData } from "./translations.js";
 import { state } from "./main.js";
 import { getImageUrl } from "../constants.js";
@@ -215,7 +215,7 @@ const parseItem = (item, items) => {
                           isWeapon: !isNotWeapon(weapon),
                           isVanilla: false,
                       }),
-            special_notes: specialNotes?.[`skin-${item.object_id}`],
+            special_notes: getSpecialNotes(`skin-${item.object_id}`),
             team: {
                 id: team,
                 name:

@@ -1,7 +1,7 @@
 import { saveDataJson } from "../utils/saveDataJson.js";
 import { $t, $tc, languageData } from "./translations.js";
 import { state } from "./main.js";
-import specialNotes from "../utils/specialNotes.json" with { type: "json" };
+import { getSpecialNotes } from "../utils/specialNotes.js";
 import { getRarityColor } from "../utils/index.js";
 import { getImageUrl } from "../constants.js";
 
@@ -167,7 +167,7 @@ const parseItem = (item, prefabs) => {
                 color: getRarityColor(i.rarity),
             },
         })),
-        special_notes: specialNotes?.[`crate-${item.object_id}`],
+        special_notes: getSpecialNotes(`crate-${item.object_id}`),
         market_hash_name: getMarketHashName(item),
         rental: !!item.attributes["can open for rental"],
         image,

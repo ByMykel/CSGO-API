@@ -12,7 +12,7 @@ import {
 import { saveDataJson } from "../utils/saveDataJson.js";
 import { $t, $tTag, $tc, languageData } from "./translations.js";
 import { state } from "./main.js";
-import specialNotes from "../utils/specialNotes.json" with { type: "json" };
+import { getSpecialNotes } from "../utils/specialNotes.js";
 import { getImageUrl } from "../constants.js";
 
 const getPatternName = (weapon, string) => {
@@ -149,7 +149,7 @@ const parseItem = (item, items) => {
                 name: $t(i.name),
             })) ?? [],
         ...(dopplerPhase && { phase: dopplerPhase }),
-        special_notes: specialNotes?.[`skin-${item.object_id}`],
+        special_notes: getSpecialNotes(`skin-${item.object_id}`),
         team: {
             id: team,
             name:

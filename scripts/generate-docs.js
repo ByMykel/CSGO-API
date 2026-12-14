@@ -145,7 +145,7 @@ const endpoints = [
         description: "Items with a story behind them, like why the M4A4 Howl is Contraband.",
         notes: [
             "Only the basics are here. Use the `id` to find the full item in its own list.",
-            "The stories are only in English for now.",
+            "Stories without a translation are in English.",
         ],
     },
     {

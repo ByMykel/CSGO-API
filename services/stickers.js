@@ -1,7 +1,7 @@
 import { saveDataJson } from "../utils/saveDataJson.js";
 import { $t, languageData } from "./translations.js";
 import { state } from "./main.js";
-import specialNotes from "../utils/specialNotes.json" with { type: "json" };
+import { getSpecialNotes } from "../utils/specialNotes.js";
 import { getRarityColor } from "../utils/index.js";
 import { getImageUrl } from "../constants.js";
 
@@ -184,7 +184,7 @@ const parseItem = item => {
                   name: $t("rarity_default"),
                   color: getRarityColor("rarity_default"),
               },
-        special_notes: specialNotes?.[`sticker-${item.object_id}`],
+        special_notes: getSpecialNotes(`sticker-${item.object_id}`),
         crates:
             cratesBySkins?.[`sticker-${item.object_id}`]?.map(i => ({
                 ...i,

@@ -1,7 +1,7 @@
 import { saveDataJson } from "../utils/saveDataJson.js";
 import { $t, languageData } from "./translations.js";
 import { state } from "./main.js";
-import specialNotes from "../utils/specialNotes.json" with { type: "json" };
+import { getSpecialNotes } from "../utils/specialNotes.js";
 import { getGraffitiVariations, getRarityColor } from "../utils/index.js";
 import { getImageUrl } from "../constants.js";
 
@@ -80,7 +80,7 @@ const parseItemSealedGraffiti = item => {
                     name: $t(`rarity_${item.item_rarity}`),
                     color: getRarityColor(`rarity_${item.item_rarity}`),
                 },
-                special_notes: specialNotes?.[`graffiti-${item.object_id}`],
+                special_notes: getSpecialNotes(`graffiti-${item.object_id}`),
                 crates:
                     cratesBySkins?.[`graffiti-${item.object_id}`]?.map(i => ({
                         ...i,
@@ -111,7 +111,7 @@ const parseItemSealedGraffiti = item => {
             name: $t(`rarity_${item.item_rarity}`),
             color: getRarityColor(`rarity_${item.item_rarity}`),
         },
-        special_notes: specialNotes?.[`graffiti-${item.object_id}`],
+        special_notes: getSpecialNotes(`graffiti-${item.object_id}`),
         crates:
             cratesBySkins?.[`graffiti-${item.object_id}`]?.map(i => ({
                 ...i,
