@@ -108,15 +108,17 @@ const getMarketHashName = item => {
 const parseItem = item => {
     const { cdnImages } = state;
     const isAttendance = item.prefab === "attendance_pin";
+    const isMapCoin = item.prefab === "map_token";
+    const quality = isAttendance ? $t("genuine") : isMapCoin ? $t("selfmade") : null;
     const image = cdnImages[item.image_inventory] ?? getImageUrl(item.image_inventory);
 
     const rarity = item.item_rarity ? `rarity_${item.item_rarity}` : getCollectibleRarity(item?.prefab);
 
     return {
         id: `collectible-${item.object_id}`,
-        name: isAttendance
+        name: quality
             ? $tc("collectible_genuine", {
-                  genuine: $t("genuine"),
+                  genuine: quality,
                   item_name: $t(item.item_name),
               })
             : $t(item.item_name),
