@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { getLanguages, parseLanguagesArg } from "./utils/languages.js";
+import { saveTrivia } from "./utils/trivia.js";
 import { getManifestId, getImagesJsonSha } from "./services/main.js";
 
 const args = process.argv.slice(2);
@@ -102,6 +103,9 @@ for (let langObj of languages) {
     fs.writeFileSync(outputFilePath, JSON.stringify(allData));
 
     console.log(`all.json for ${lang} has been generated.`);
+
+    saveTrivia(lang);
+    console.log(`trivia.json for ${lang} has been generated.`);
 }
 
 try {

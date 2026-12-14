@@ -8,7 +8,7 @@
 // grouping, so the same crate image change on many stickers shows as one
 // crates[*].image change.
 //
-// By default only en is shown and all.json / inventory.json are skipped,
+// By default only en is shown and all.json / inventory.json / trivia.json are skipped,
 // since they repeat the items from the other files.
 //
 // npm run diff-json                                  changed files, HEAD~1 -> HEAD
@@ -23,7 +23,7 @@ import { execFileSync } from "child_process";
 import { styleText } from "util";
 
 const API_DIR = "public/api/";
-const REPEATED_FILES = new Set(["all.json", "inventory.json"]);
+const REPEATED_FILES = new Set(["all.json", "inventory.json", "trivia.json"]);
 const MAX_NAMES = 15;
 const MAX_VALUE = 120;
 

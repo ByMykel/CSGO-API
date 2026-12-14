@@ -5,8 +5,8 @@ import { execFileSync } from "child_process";
 import * as fs from "fs";
 
 const API_DIR = "public/api";
-// all.json and inventory.json repeat items from the other files
-const SKIP = new Set(["all.json", "inventory.json"]);
+// all.json, inventory.json and trivia.json repeat items from the other files
+const SKIP = new Set(["all.json", "inventory.json", "trivia.json"]);
 const MAX_NAMES = 10;
 
 const manifestId = fs.readFileSync("manifestIdUpdate.txt", "utf8").trim();
