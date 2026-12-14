@@ -4,9 +4,10 @@ A slim lookup table for matching items from a Steam inventory. Each item only ha
 
 - URL: https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/inventory.json
 - Other languages: replace `/en/` with another hosted language code
-- Size: 11.5 MB, 28,650 entries
+- Size: 11.5 MB, 28,685 entries
 - `skins` is keyed by `weapon_id`, then `paint_index`.
 - `pets` is keyed by `<pet_id>_<style>`, or `<pet_id>` for pets without styles.
+- `base_weapons` only has stock guns and the Zeus x27, for weapons without a `paint_index`.
 - Every other category is keyed by `def_index`.
 
 ## Schema
@@ -29,6 +30,7 @@ Top level categories:
 | `sticker_slabs` | `object` | Keyed by def_index |
 | `tools` | `object` | Keyed by def_index |
 | `pets` | `object` | Keyed by <pet_id>_<style> |
+| `base_weapons` | `object` | Keyed by def_index |
 
 Each item:
 
@@ -74,6 +76,6 @@ A real item from the English file, with long arrays and text cut short.
     },
     // more def_index keys
   },
-  // 12 more categories
+  // 13 more categories
 }
 ```
