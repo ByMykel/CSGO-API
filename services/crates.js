@@ -111,11 +111,9 @@ const getMarketHashName = item => {
         return null;
     }
 
-    // Cologne 2026 Capsules are not marketable
-    if (
-        item.prefab?.includes("cologne2026_signature_capsule_prefab") ||
-        item.prefab?.includes("cologne2026_sticker_capsule_prefab")
-    ) {
+    // Capsules bought with Major Credits (Cologne 2026 onwards) can't go on the market.
+    // They all share this placeholder image.
+    if (item.image_inventory?.toLowerCase() === "econ/tournaments/major_credits") {
         return null;
     }
 
