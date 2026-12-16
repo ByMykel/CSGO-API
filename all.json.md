@@ -4,7 +4,7 @@ Every item from every list in a single object, keyed by `id`.
 
 - URL: https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/all.json
 - Other languages: replace `/en/` with another hosted language code
-- Size: 84.5 MB, 51,305 items
+- Size: 84.6 MB, 51,305 items
 - This one is huge. Use the smaller lists unless you need to look up any item by `id`.
 
 ## Schema
