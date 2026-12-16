@@ -58,7 +58,7 @@ Schemas and real examples for each file are in the [docs](https://bymykel.github
 | [`pets.json`](https://bymykel.github.io/CSGO-API/pets.html) | Pet chickens, one entry per pet and style | 36 | 20 KB |
 | [`tools.json`](https://bymykel.github.io/CSGO-API/tools.html) | Name tags, the StatTrak swap tool, storage units and other tools | 6 | 3 KB |
 | [`trivia.json`](https://bymykel.github.io/CSGO-API/trivia.html) | Stories behind some items, like why the M4A4 Howl is Contraband | 14 | 15 KB |
-| [`all.json`](https://bymykel.github.io/CSGO-API/all.html) | Every item from every list in a single object, keyed by `id` | 51,305 | 84.5 MB |
+| [`all.json`](https://bymykel.github.io/CSGO-API/all.html) | Every item from every list in a single object, keyed by `id` | 51,305 | 84.6 MB |
 | [`inventory.json`](https://bymykel.github.io/CSGO-API/inventory.html) | A slim lookup table for matching items from a Steam inventory | 28,685 | 11.5 MB |
 <!-- ENDPOINTS:END -->
 
