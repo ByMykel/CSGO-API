@@ -4,7 +4,7 @@ Cases, souvenir packages, capsules (sticker, autograph, patch, pin), graffiti bo
 
 - URL: https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/crates.json
 - Other languages: replace `/en/` with another hosted language code
-- Size: 7.8 MB, 485 items
+- Size: 7.8 MB, 486 items
 - `contains` has the regular drops. `contains_rare` has the knives and gloves (the gold slot).
 
 ## Schema
@@ -119,6 +119,6 @@ A real item from the English file, with long arrays and text cut short.
       image_inventory: "econ/weapon_cases/crate_community_3",
     },
   },
-  // 484 more
+  // 485 more
 ]
 ```
