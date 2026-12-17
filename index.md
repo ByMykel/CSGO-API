@@ -22,13 +22,13 @@ const skins = await res.json();
 
 - [Skins](https://bymykel.github.io/CSGO-API/skins.json.md): Every weapon, knife and glove skin. One entry per skin, with its wears and whether it comes in StatTrak or Souvenir. `skins.json`, 5.0 MB
 - [Skins not grouped](https://bymykel.github.io/CSGO-API/skins_not_grouped.json.md): The same skins, with one entry per wear and per StatTrak or Souvenir version. Handy when you need one row per Steam Market listing. `skins_not_grouped.json`, 34.7 MB
-- [Stickers](https://bymykel.github.io/CSGO-API/stickers.json.md): Every sticker: tournament, team, player autographs and the rest. `stickers.json`, 18.7 MB
-- [Sticker slabs](https://bymykel.github.io/CSGO-API/sticker_slabs.json.md): Stickers sealed in a slab that hangs on a weapon like a charm. `sticker_slabs.json`, 17.1 MB
+- [Stickers](https://bymykel.github.io/CSGO-API/stickers.json.md): Every sticker: tournament, team, player autographs and the rest. `stickers.json`, 18.8 MB
+- [Sticker slabs](https://bymykel.github.io/CSGO-API/sticker_slabs.json.md): Stickers sealed in a slab that hangs on a weapon like a charm. `sticker_slabs.json`, 17.2 MB
 - [Keychains](https://bymykel.github.io/CSGO-API/keychains.json.md): Charms you can hang on weapons. `keychains.json`, 78 KB
 - [Collections](https://bymykel.github.io/CSGO-API/collections.json.md): Skin collections and the items in each one. `collections.json`, 1.2 MB
 - [Crates](https://bymykel.github.io/CSGO-API/crates.json.md): Cases, souvenir packages, capsules (sticker, autograph, patch, pin), graffiti boxes and music kit boxes. `crates.json`, 7.8 MB
 - [Keys](https://bymykel.github.io/CSGO-API/keys.json.md): Case keys and which cases they open. `keys.json`, 33 KB
-- [Collectibles](https://bymykel.github.io/CSGO-API/collectibles.json.md): Coins, pins, service medals, trophies, operation passes and souvenir tokens. `collectibles.json`, 484 KB
+- [Collectibles](https://bymykel.github.io/CSGO-API/collectibles.json.md): Coins, pins, service medals, trophies, operation passes and souvenir tokens. `collectibles.json`, 487 KB
 - [Agents](https://bymykel.github.io/CSGO-API/agents.json.md): Agents (player models) for both sides. `agents.json`, 86 KB
 - [Patches](https://bymykel.github.io/CSGO-API/patches.json.md): Patches you can put on agents. `patches.json`, 78 KB
 - [Graffiti](https://bymykel.github.io/CSGO-API/graffiti.json.md): Sealed graffiti. The ones that come in several colors get one entry per color. `graffiti.json`, 1.9 MB
@@ -38,8 +38,8 @@ const skins = await res.json();
 - [Pets](https://bymykel.github.io/CSGO-API/pets.json.md): Pet chickens, one entry per pet and style. Adult chickens have a `style` (their breed color), the egg and the chick don't. `pets.json`, 20 KB
 - [Tools](https://bymykel.github.io/CSGO-API/tools.json.md): Name tags, the StatTrak swap tool, storage units and other tools. `tools.json`, 3 KB
 - [Trivia](https://bymykel.github.io/CSGO-API/trivia.json.md): Stories behind some items, like why the M4A4 Howl is Contraband. `trivia.json`, 15 KB
-- [All items](https://bymykel.github.io/CSGO-API/all.json.md): Every item from every list in a single object, keyed by `id`. `all.json`, 84.6 MB
-- [Inventory](https://bymykel.github.io/CSGO-API/inventory.json.md): A slim lookup table for matching items from a Steam inventory. Each item only has `name`, `rarity`, `marketable` and `image`. `inventory.json`, 11.5 MB
+- [All items](https://bymykel.github.io/CSGO-API/all.json.md): Every item from every list in a single object, keyed by `id`. `all.json`, 84.7 MB
+- [Inventory](https://bymykel.github.io/CSGO-API/inventory.json.md): A slim lookup table for matching items from a Steam inventory. Each item only has `name`, `rarity`, `marketable` and `image`. `inventory.json`, 11.6 MB
 
 ## Tips
 

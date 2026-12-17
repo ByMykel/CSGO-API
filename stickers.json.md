@@ -4,7 +4,7 @@ Every sticker: tournament, team, player autographs and the rest.
 
 - URL: https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/stickers.json
 - Other languages: replace `/en/` with another hosted language code
-- Size: 18.7 MB, 11,907 items
+- Size: 18.8 MB, 11,927 items
 
 ## Schema
 
@@ -79,6 +79,6 @@ A real item from the English file, with long arrays and text cut short.
       image_inventory: "econ/stickers/cologne2015/sig_pronax",
     },
   },
-  // 11,906 more
+  // 11,926 more
 ]
 ```

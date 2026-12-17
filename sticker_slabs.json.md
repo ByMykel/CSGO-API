@@ -4,7 +4,7 @@ Stickers sealed in a slab that hangs on a weapon like a charm.
 
 - URL: https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/sticker_slabs.json
 - Other languages: replace `/en/` with another hosted language code
-- Size: 17.1 MB, 11,907 items
+- Size: 17.2 MB, 11,927 items
 
 ## Schema
 
@@ -79,6 +79,6 @@ A real item from the English file, with long arrays and text cut short.
       image_inventory: "econ/stickers/cologne2015/sig_pronax_1355_37",
     },
   },
-  // 11,906 more
+  // 11,926 more
 ]
 ```
