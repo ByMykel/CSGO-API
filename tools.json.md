@@ -4,7 +4,7 @@ Name tags, the StatTrak swap tool, storage units and other tools.
 
 - URL: https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/tools.json
 - Other languages: replace `/en/` with another hosted language code
-- Size: 3 KB, 6 items
+- Size: 4 KB, 8 items
 
 ## Schema
 
@@ -47,6 +47,6 @@ A real item from the English file, with long arrays and text cut short.
       image_inventory: "econ/pets/chicken_feed_bag",
     },
   },
-  // 5 more
+  // 7 more
 ]
 ```

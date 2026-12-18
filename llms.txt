@@ -21,7 +21,7 @@ Every endpoint is a JSON file on GitHub, just GET it.
 - [Collections](https://bymykel.github.io/CSGO-API/collections.json.md): Skin collections and the items in each one. `collections.json`, 1.2 MB
 - [Crates](https://bymykel.github.io/CSGO-API/crates.json.md): Cases, souvenir packages, capsules (sticker, autograph, patch, pin), graffiti boxes and music kit boxes. `crates.json`, 7.8 MB
 - [Keys](https://bymykel.github.io/CSGO-API/keys.json.md): Case keys and which cases they open. `keys.json`, 33 KB
-- [Collectibles](https://bymykel.github.io/CSGO-API/collectibles.json.md): Coins, pins, service medals, trophies, operation passes and souvenir tokens. `collectibles.json`, 487 KB
+- [Collectibles](https://bymykel.github.io/CSGO-API/collectibles.json.md): Coins, pins, service medals, trophies, operation passes and souvenir tokens. `collectibles.json`, 488 KB
 - [Agents](https://bymykel.github.io/CSGO-API/agents.json.md): Agents (player models) for both sides. `agents.json`, 86 KB
 - [Patches](https://bymykel.github.io/CSGO-API/patches.json.md): Patches you can put on agents. `patches.json`, 78 KB
 - [Graffiti](https://bymykel.github.io/CSGO-API/graffiti.json.md): Sealed graffiti. The ones that come in several colors get one entry per color. `graffiti.json`, 1.9 MB
@@ -29,7 +29,7 @@ Every endpoint is a JSON file on GitHub, just GET it.
 - [Base weapons](https://bymykel.github.io/CSGO-API/base_weapons.json.md): Weapons, knives and gloves with no skin on them. `base_weapons.json`, 42 KB
 - [Highlights](https://bymykel.github.io/CSGO-API/highlights.json.md): Souvenir highlight charms. Each one is a round from a Major match and comes with a video and thumbnail. `highlights.json`, 1.0 MB
 - [Pets](https://bymykel.github.io/CSGO-API/pets.json.md): Pet chickens, one entry per pet and style. Adult chickens have a `style` (their breed color), the egg and the chick don't. `pets.json`, 20 KB
-- [Tools](https://bymykel.github.io/CSGO-API/tools.json.md): Name tags, the StatTrak swap tool, storage units and other tools. `tools.json`, 3 KB
+- [Tools](https://bymykel.github.io/CSGO-API/tools.json.md): Name tags, the StatTrak swap tool, storage units and other tools. `tools.json`, 4 KB
 - [Trivia](https://bymykel.github.io/CSGO-API/trivia.json.md): Stories behind some items, like why the M4A4 Howl is Contraband. `trivia.json`, 15 KB
 - [All items](https://bymykel.github.io/CSGO-API/all.json.md): Every item from every list in a single object, keyed by `id`. `all.json`, 84.7 MB
 - [Inventory](https://bymykel.github.io/CSGO-API/inventory.json.md): A slim lookup table for matching items from a Steam inventory. Each item only has `name`, `rarity`, `marketable` and `image`. `inventory.json`, 11.6 MB
