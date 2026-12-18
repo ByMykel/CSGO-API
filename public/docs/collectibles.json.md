@@ -4,7 +4,7 @@ Coins, pins, service medals, trophies, operation passes and souvenir tokens.
 
 - URL: https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/collectibles.json
 - Other languages: replace `/en/` with another hosted language code
-- Size: 487 KB, 683 items
+- Size: 488 KB, 683 items
 
 ## Schema
 
