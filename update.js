@@ -65,7 +65,7 @@ if (isForce) {
     const imagesChanged = existingImagesSha !== latestImagesSha;
 
     if (!manifestChanged && !imagesChanged) {
-        console.log("No changes detected in manifest or images.json, exiting");
+        console.log("Skipping: already ran for the latest manifest and images.json. Use --force to run anyway.");
         process.exit(0);
     }
 
