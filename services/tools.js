@@ -76,6 +76,30 @@ export const getTools = () => {
                 image_inventory: "econ/status_icons/xpgrant",
             },
         },
+        {
+            id: "tool-8",
+            name: $t("keychain_kc_sticker_display_case"),
+            description: $t("csgo_tool_stickerdisplaycase_desc"),
+            image:
+                cdnImages["econ/keychains/sticker_display_case/kc_sticker_display_case"] ??
+                getImageUrl("econ/keychains/sticker_display_case/kc_sticker_display_case"),
+            def_index: "4000",
+            original: {
+                image_inventory: "econ/keychains/sticker_display_case/kc_sticker_display_case",
+            },
+        },
+        {
+            id: "tool-9",
+            name: $t("csgo_purchasable_xpshop_ticket"),
+            description: $t("csgo_purchasable_xpshop_ticket_desc40_0"),
+            image:
+                cdnImages["econ/status_icons/xpshopticket1"] ??
+                getImageUrl("econ/status_icons/xpshopticket1"),
+            def_index: "1354",
+            original: {
+                image_inventory: "econ/status_icons/xpshopticket1",
+            },
+        },
     ];
 
     saveDataJson(`./public/api/${folder}/tools.json`, tools);
