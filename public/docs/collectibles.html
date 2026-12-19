@@ -156,14 +156,17 @@
                 }
                 .sidebar {
                     position: fixed;
-                    inset: 0 auto 0 0;
+                    inset: 0 0 0 auto;
                     width: 17rem;
                     z-index: 40;
                     background: var(--bg);
-                    border-right: 1px solid var(--border);
+                    border-left: 1px solid var(--border);
                     padding: 1.25rem;
-                    transform: translateX(-100%);
+                    transform: translateX(100%);
                     transition: transform 0.2s ease-out;
+                }
+                .sidebar .brand {
+                    display: none;
                 }
                 body.nav-open .sidebar {
                     transform: none;
@@ -186,7 +189,7 @@
                     align-items: center;
                     position: fixed;
                     inset: 0 0 auto 0;
-                    height: 3.25rem;
+                    height: 3.5rem;
                     padding: 0 1.25rem;
                     background: color-mix(in srgb, var(--bg) 90%, transparent);
                     backdrop-filter: blur(8px);
@@ -201,6 +204,177 @@
                 inset: 0;
                 background: rgb(0 0 0 / 0.3);
                 z-index: 35;
+            }
+
+            /* ---------- brand and site switcher ---------- */
+
+            .brand {
+                margin-bottom: 2rem;
+            }
+
+            .brand-button {
+                display: flex;
+                align-items: center;
+                gap: 0.7rem;
+                width: 100%;
+                padding: 0.5rem 0.6rem;
+                border: 1px solid transparent;
+                border-radius: 0.6rem;
+                background: none;
+                color: var(--text);
+                font: inherit;
+                text-align: left;
+                cursor: pointer;
+            }
+
+            /* The sidebar scrolls, so an outline drawn outside an item gets cropped */
+            .sidebar :focus-visible {
+                outline-offset: -2px;
+            }
+
+            /* Same hover as the copy buttons, kept while the menu is open */
+            .brand-button:hover,
+            .brand-button[aria-expanded="true"],
+            .topbar-brand:hover,
+            .topbar-brand[aria-expanded="true"] {
+                background: var(--bg-hover);
+            }
+
+            .brand-button:focus-visible {
+                border-radius: 0.6rem;
+            }
+
+            .brand-button[aria-expanded="true"]:focus-visible {
+                outline: none;
+            }
+
+            .brand-button img {
+                flex: none;
+            }
+
+            .brand-name {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                font-weight: 600;
+                line-height: 1.25;
+            }
+
+            .brand-name small {
+                color: var(--muted);
+                font-size: 0.75rem;
+                font-weight: 400;
+            }
+
+            .brand-chevron,
+            .brand-check,
+            .brand-external {
+                flex: none;
+                width: 16px;
+                height: 16px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.75;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            .brand-chevron {
+                color: var(--muted);
+            }
+
+            .brand-external {
+                stroke-width: 2;
+            }
+
+            .brand-sep {
+                margin: 0.25rem -0.3rem;
+                border: 0;
+                border-top: 1px solid var(--border);
+            }
+
+            /* Fixed so the scrolling sidebar doesn't clip it; docs.js places it under the button */
+            .brand-menu {
+                position: fixed;
+                z-index: 50;
+                display: grid;
+                gap: 2px;
+                padding: 0.3rem;
+                background: var(--bg);
+                border: 1px solid var(--border);
+                border-radius: 0.6rem;
+                box-shadow: 0 12px 32px rgb(0 0 0 / 0.08);
+            }
+
+            @media (prefers-color-scheme: dark) {
+                .brand-menu {
+                    box-shadow: 0 12px 32px rgb(0 0 0 / 0.5);
+                }
+            }
+
+            .brand-menu[hidden] {
+                display: none;
+            }
+
+            .brand-menu a {
+                display: flex;
+                align-items: center;
+                gap: 0.7rem;
+                padding: 0.45rem 0.5rem;
+                border-radius: 0.4rem;
+                color: var(--text);
+                text-decoration: none;
+            }
+
+            .brand-menu a:hover {
+                background: var(--bg-hover);
+            }
+
+            .brand-menu a[aria-current="page"] {
+                background: var(--bg-soft);
+            }
+
+            .brand-menu img {
+                flex: none;
+            }
+
+            .topbar-brand {
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                margin-left: -0.3rem;
+                padding: 0.25rem 0.6rem 0.25rem 0.3rem;
+                border: 1px solid transparent;
+                border-radius: 0.6rem;
+                background: none;
+                color: var(--text);
+                font: inherit;
+                text-align: left;
+                cursor: pointer;
+            }
+
+            .topbar-brand .brand-chevron {
+                margin-left: 0.4rem;
+            }
+
+            /* Capitals sit high in the line box; this lines the name up with the logo */
+            .topbar-brand .brand-name {
+                padding-top: 3px;
+            }
+
+            .topbar #nav-toggle {
+                order: 1;
+                width: 2.5rem;
+                height: 2.5rem;
+                margin: 0 -0.5rem 0 auto;
+                color: var(--text);
+            }
+
+            .topbar #nav-toggle svg {
+                width: 20px;
+                height: 20px;
+                stroke-width: 2;
+                stroke-linecap: round;
             }
 
             /* ---------- sidebar ---------- */
@@ -653,13 +827,28 @@
 
         <header class="topbar">
             <button type="button" class="copy" id="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
-                <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
             </button>
+            <button type="button" class="topbar-brand" aria-expanded="false" aria-controls="brand-menu"><img src="favicon.svg" alt="" width="30" height="30" /><span class="brand-name">API</span><svg class="brand-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 7.5 3-3 3 3m-6 5 3 3 3-3" /></svg></button>
         </header>
         <div class="scrim" id="scrim"></div>
+        <div class="brand-menu" id="brand-menu" hidden>
+            <a href="https://bymykel.com/CSGO-API/" aria-current="page"><img src="favicon.svg" alt="" width="34" height="34" /><span class="brand-name"><small>Counter-Strike</small>API</span><svg class="brand-check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" /></svg></a>
+            <a href="https://bymykel.com/counter-strike-file-tracker/"><img src="https://bymykel.com/counter-strike-file-tracker/favicon.svg" alt="" width="34" height="34" /><span class="brand-name"><small>Counter-Strike</small>File Tracker</span></a>
+            <a href="https://bymykel.com/counter-strike-image-tracker/"><img src="https://bymykel.com/counter-strike-image-tracker/favicon.svg" alt="" width="34" height="34" /><span class="brand-name"><small>Counter-Strike</small>Image Tracker</span></a>
+            <hr class="brand-sep" />
+            <a href="https://bymykel.com/counter-strike-items/" target="_blank" rel="noopener"><img src="https://bymykel.com/counter-strike-items/favicon.svg" alt="" width="34" height="34" /><span class="brand-name">Browse items</span><svg class="brand-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7" /></svg></a>
+        </div>
 
         <div class="layout">
             <aside class="sidebar" id="sidebar">
+                <div class="brand">
+                    <button type="button" class="brand-button" id="brand-button" aria-expanded="false" aria-controls="brand-menu">
+                        <img src="favicon.svg" alt="" width="34" height="34" />
+                        <span class="brand-name"><small>Counter-Strike</small>API</span>
+                        <svg class="brand-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 7.5 3-3 3 3m-6 5 3 3 3-3" /></svg>
+                    </button>
+                </div>
 
                 <nav aria-label="Documentation">
                     <div class="nav-group"><p class="nav-title">Overview</p><ul><li><a class="nav-link" href="index.html"><span>Quick start</span></a></li></ul></div><div class="nav-group"><p class="nav-title">Endpoints</p><ul><li><a class="nav-link" href="skins.html"><span>Skins</span><span class="nav-count">2,246</span></a></li><li><a class="nav-link" href="skins-not-grouped.html"><span>Skins not grouped</span><span class="nav-count">22,608</span></a></li><li><a class="nav-link" href="stickers.html"><span>Stickers</span><span class="nav-count">11,927</span></a></li><li><a class="nav-link" href="sticker-slabs.html"><span>Sticker slabs</span><span class="nav-count">11,927</span></a></li><li><a class="nav-link" href="keychains.html"><span>Keychains</span><span class="nav-count">78</span></a></li><li><a class="nav-link" href="collections.html"><span>Collections</span><span class="nav-count">110</span></a></li><li><a class="nav-link" href="crates.html"><span>Crates</span><span class="nav-count">486</span></a></li><li><a class="nav-link" href="keys.html"><span>Keys</span><span class="nav-count">39</span></a></li><li><a class="nav-link" href="collectibles.html" aria-current="page"><span>Collectibles</span><span class="nav-count">683</span></a></li><li><a class="nav-link" href="agents.html"><span>Agents</span><span class="nav-count">63</span></a></li><li><a class="nav-link" href="patches.html"><span>Patches</span><span class="nav-count">112</span></a></li><li><a class="nav-link" href="graffiti.html"><span>Graffiti</span><span class="nav-count">2,144</span></a></li><li><a class="nav-link" href="music-kits.html"><span>Music kits</span><span class="nav-count">207</span></a></li><li><a class="nav-link" href="base-weapons.html"><span>Base weapons</span><span class="nav-count">75</span></a></li><li><a class="nav-link" href="highlights.html"><span>Highlights</span><span class="nav-count">926</span></a></li><li><a class="nav-link" href="pets.html"><span>Pets</span><span class="nav-count">36</span></a></li><li><a class="nav-link" href="tools.html"><span>Tools</span><span class="nav-count">8</span></a></li><li><a class="nav-link" href="trivia.html"><span>Trivia</span><span class="nav-count">14</span></a></li><li><a class="nav-link" href="all.html"><span>All items</span><span class="nav-count">51,354</span></a></li><li><a class="nav-link" href="inventory.html"><span>Inventory</span><span class="nav-count"></span></a></li></ul></div>
@@ -792,6 +981,34 @@ collectibles = requests.get(&quot;https://raw.githubusercontent.com/ByMykel/CSGO
                     if (pref) select(pref);
                 });
 
+                // Site switcher. The menu lives outside the sidebar so the mobile top bar can open it too.
+                const brandMenu = document.getElementById("brand-menu");
+                const brandButtons = document.querySelectorAll('[aria-controls="brand-menu"]');
+                let brandOpenedBy = null;
+                const setBrandMenu = button => {
+                    brandButtons.forEach(b => b.setAttribute("aria-expanded", b === button));
+                    brandMenu.hidden = !button;
+                    brandOpenedBy = button;
+                    if (!button) return;
+                    const { left, bottom, width } = button.getBoundingClientRect();
+                    // The top bar button is narrow, so the menu gets a minimum width there
+                    const menuWidth = button.matches(".topbar-brand") ? Math.max(width, 256) : width;
+                    Object.assign(brandMenu.style, {
+                        left: `${Math.min(left, innerWidth - menuWidth - 12)}px`,
+                        top: `${bottom + 6}px`,
+                        width: `${menuWidth}px`,
+                    });
+                };
+                brandButtons.forEach(button => button.addEventListener("click", () => setBrandMenu(brandOpenedBy === button ? null : button)));
+                document.addEventListener("click", event => {
+                    if (!event.target.closest('[aria-controls="brand-menu"], #brand-menu')) setBrandMenu(null);
+                });
+                document.addEventListener("keydown", event => {
+                    if (event.key === "Escape") setBrandMenu(null);
+                });
+                window.addEventListener("resize", () => setBrandMenu(null));
+                document.addEventListener("scroll", () => setBrandMenu(null), true);
+
                 // Mobile nav
                 const toggle = document.getElementById("nav-toggle");
                 const setNav = open => {
@@ -800,6 +1017,9 @@ collectibles = requests.get(&quot;https://raw.githubusercontent.com/ByMykel/CSGO
                 };
                 toggle.addEventListener("click", () => setNav(!document.body.classList.contains("nav-open")));
                 document.getElementById("scrim").addEventListener("click", () => setNav(false));
+                document.addEventListener("keydown", event => {
+                    if (event.key === "Escape") setNav(false);
+                });
 
                 // Highlight the current section in the toc
                 const tocLinks = [...document.querySelectorAll(".toc a")];
