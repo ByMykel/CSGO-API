@@ -1,4 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>path { stroke: #111; } @media (prefers-color-scheme: dark) { path { stroke: #fff; } }</style>
-  <path d="M10 28L22 4" stroke-width="5" fill="none" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g transform="translate(32 32) scale(1.16) translate(-32 -32)">
+    <path d="M32 6l24 12v28L32 58 8 46V18z" fill="#2b2b2b"/>
+    <path d="M32 6l24 12-24 12L8 18z" fill="#6a6a6a"/>
+    <path d="M32 30l24-12v28L32 58z" fill="#3d3d3d"/>
+    <path d="M13 27l8 4v10l-8-4z" fill="#f26b1d"/>
+  </g>
+  <circle cx="49" cy="49" r="13" fill="#b8383b"/>
+  <g transform="translate(40 40) scale(.75)" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 5q-3 0-3 3v2q0 2-2 2 2 0 2 2v2q0 3 3 3M15 5q3 0 3 3v2q0 2 2 2-2 0-2 2v2q0 3-3 3"/>
+  </g>
 </svg>
