@@ -379,6 +379,16 @@
 
             /* ---------- sidebar ---------- */
 
+            /* Thin scrollbar that only shows while the pointer is over the sidebar */
+            .sidebar {
+                scrollbar-width: thin;
+                scrollbar-color: transparent transparent;
+            }
+
+            .sidebar:hover {
+                scrollbar-color: var(--border) transparent;
+            }
+
             .nav-group {
                 margin-bottom: 1.5rem;
             }
