@@ -711,8 +711,7 @@ function indexContent(eps, hosted, contributors) {
                 <h3>Good to know</h3>
                 <ul>${TIPS.map(t => `<li>${inlineMd(t)}</li>`).join("")}</ul>
 
-                ${contributorsHtml(contributors)}
-                <p class="footer-note">Not affiliated with Valve. Source on <a href="${REPO_URL}">GitHub</a>.</p>`;
+                ${contributorsHtml(contributors)}`;
 }
 
 function endpointContent(ep, prev, next) {
