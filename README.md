@@ -128,7 +128,8 @@ Paste one of those links into your agent before asking it to write code against 
 npm install
 node update.js          # fetch game files, build public/api/<lang>/*.json
 node group.js           # merge every list into all.json
-npm run generate-docs   # rebuild public/docs and the endpoint table above
+npm run readme          # update the endpoint table above
+npm run docs            # build the docs in docs/dist
 ```
 
 Data comes from [counter-strike-file-tracker](https://github.com/ByMykel/counter-strike-file-tracker) and images from [counter-strike-image-tracker](https://github.com/ByMykel/counter-strike-image-tracker). A GitHub Action rebuilds the JSON when the game updates.

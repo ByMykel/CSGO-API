@@ -4,7 +4,8 @@
     "prettier": "^3.10.3"
   },
   "scripts": {
-    "generate-docs": "node scripts/generate-docs.js",
+    "readme": "node scripts/readme-table.js",
+    "docs": "npx --yes github:ByMykel/littledocs build docs",
     "diff-json": "node scripts/diff-json.js",
     "format": "prettier --write \"**/*.js\" --ignore-path .gitignore"
   }

@@ -63,10 +63,10 @@ jobs:
         with:
           path: ./manifestIdGroup.txt
       
-      - name: Generate docs
-        run: npm run generate-docs
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+      # A problem with the README shouldn't stop the data
+      - name: Update the README table
+        continue-on-error: true
+        run: npm run readme
 
       - name: Build commit message
         id: commit-message
