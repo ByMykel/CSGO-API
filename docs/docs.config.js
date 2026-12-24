@@ -72,6 +72,6 @@ Every endpoint is a JSON file on GitHub, just GET it.
         },
         { name: "Browse items", url: "https://bymykel.com/counter-strike-items/", external: true },
     ],
-    links: [{ label: "Privacy", url: "https://bymykel.com/privacy/", icon: "privacy-policy", sameTab: true }],
+    links: [{ label: "Privacy", url: "https://bymykel.com/privacy/", icon: "shield", sameTab: true }],
     footer: 'Not affiliated with Valve. Counter-Strike is a trademark of Valve Corporation. All game content, including names, images and data, belongs to Valve or its respective owners. Source on <a href="https://github.com/ByMykel/CSGO-API">GitHub</a>.',
 };
